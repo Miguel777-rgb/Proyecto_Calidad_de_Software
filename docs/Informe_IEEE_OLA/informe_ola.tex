@@ -41,8 +41,8 @@
 
 \begin{document}
 
-\title{OLA: Observatorio Litoral de Anomalías Térmicas\\
-\large Informe de avance de un sistema web de monitoreo y alerta de la temperatura superficial del mar desarrollado bajo un proceso de aseguramiento de la calidad}
+\title{OLA: aplicación web móvil de monitoreo, proyección y alerta temprana de anomalías térmicas del mar en el litoral peruano\\
+\large Informe de avance (Hito~1) de su desarrollo bajo un proceso de aseguramiento de la calidad}
 
 \author{
 \IEEEauthorblockN{Frederick Mares Graos, Jhordan Huamani Huamani, Jorge Ortiz Castañeda,\\ Miguel Angel Flores Leon y Piero Adrian Delgado Chipana}
@@ -55,7 +55,7 @@ Curso de Calidad de Software (3.8.2.21) --- Docente: Maribel Molina Barriga}
 
 % ---------------------------------------------------------------------
 \begin{abstract}
-El Instituto del Mar del Perú (IMARPE) publica como dato abierto la anomalía diaria de la temperatura superficial del mar (ATSM) de sus laboratorios costeros, pero en un formato que solo aprovechan los especialistas. Este informe presenta el avance de OLA, una aplicación web que clasifica el estado térmico de los 10 laboratorios costeros del litoral peruano en cálido, neutro o frío, lo muestra en un mapa interactivo, grafica y compara su histórico desde 1970, estima la tendencia de los próximos días con dos modelos simples y avisa por correo a los usuarios suscritos cuando una zona mantiene una anomalía sostenida. El proyecto se desarrolló con Scrum y con un proceso de calidad basado en IEEE~830, ISO/IEC~25010 y una estrategia de pruebas por capas. Al cierre de este avance, los ocho requisitos funcionales están implementados y verificados por 943 pruebas automatizadas, con una cobertura del 95\,\% en el backend y sin violaciones serias de accesibilidad WCAG~2.2~AA. Con el dataset completo (\num{125701} registros) la importación tarda \SI{11.8}{s} y el mapa se muestra en \SI{1.07}{s} con una red 4G, frente a límites de \SI{120}{s} y \SI{3}{s}. El análisis previo de los datos reales obligó a precisar cinco de los ocho requisitos, y las pruebas detectaron defectos que habrían pasado inadvertidos, entre ellos una verificación de tipos que no revisaba ningún archivo.
+\textit{Problema:} el Instituto del Mar del Perú (IMARPE) publica como dato abierto la anomalía diaria de la temperatura superficial del mar (ATSM) de sus laboratorios costeros, pero como un archivo de más de cien mil filas, sin clasificar y sin ningún mecanismo de aviso, que solo aprovechan los especialistas. \textit{Objetivo:} desarrollar OLA, una aplicación web móvil que haga ese dato comprensible y útil para la pesca artesanal, y determinar en qué medida desarrollarla bajo un proceso de aseguramiento de la calidad (variable~1) produce un producto que cumple los atributos de calidad de ISO/IEC~25010 (variable~2). \textit{Aplicación:} OLA clasifica el estado térmico de los 10 laboratorios costeros en cálido, neutro o frío, lo muestra en un mapa interactivo, grafica y compara su histórico desde 1970, proyecta la tendencia de los próximos días y avisa a los usuarios suscritos cuando una zona mantiene una anomalía sostenida. \textit{Método:} Scrum, requisitos según IEEE~830 refinados con el análisis del dataset real y una estrategia de pruebas por capas. \textit{Resultados:} los ocho requisitos funcionales están implementados y verificados por 943 pruebas automatizadas, con 95\,\% de cobertura en el backend y sin violaciones serias de WCAG~2.2~AA; con el dataset completo (\num{125701} registros) la importación tarda \SI{11.8}{s} y el mapa se muestra en \SI{1.07}{s} con 4G, frente a límites de \SI{120}{s} y \SI{3}{s}. \textit{Conclusión:} el proceso de calidad permitió cumplir con holgura los requisitos medidos y detectar defectos que habrían llegado a producción; quedan por verificar la capacidad concurrente y la comprensión con usuarios reales.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,7 +64,7 @@ anomalía de la temperatura superficial del mar, calidad de software, ingenierí
 
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-The Peruvian Sea Institute (IMARPE) publishes the daily sea surface temperature anomaly (SSTA) of its coastal laboratories as open data, in a format only specialists can use. This progress report presents OLA, a web application that classifies the thermal state of Peru's 10 coastal laboratories as warm, neutral or cold, displays it on an interactive map, charts and compares their history since 1970, estimates the short-term trend with two simple models, and emails subscribed users when a zone shows a sustained anomaly. The project followed Scrum and a quality process based on IEEE~830, ISO/IEC~25010 and a layered testing strategy. All eight functional requirements are implemented and verified by 943 automated tests, with 95\,\% backend coverage and no serious WCAG~2.2~AA violations.
+\textit{Problem:} the Peruvian Sea Institute (IMARPE) publishes the daily sea surface temperature anomaly (SSTA) of its coastal laboratories as open data, but as an unclassified file of over one hundred thousand rows with no alert mechanism, usable only by specialists. \textit{Objective:} to develop OLA, a mobile-first web application that makes this data understandable for artisanal fishing, and to determine to what extent building it under a quality assurance process (variable~1) yields a product that meets the ISO/IEC~25010 quality attributes (variable~2). \textit{Application:} OLA classifies the thermal state of Peru's 10 coastal laboratories as warm, neutral or cold, shows it on an interactive map, charts and compares their history since 1970, projects the short-term trend and alerts subscribed users when a zone shows a sustained anomaly. \textit{Method:} Scrum, IEEE~830 requirements refined by analysing the real dataset, and a layered testing strategy. \textit{Results:} all eight functional requirements are implemented and verified by 943 automated tests, with 95\,\% backend coverage and no serious WCAG~2.2~AA violations; the full dataset imports in \SI{11.8}{s} and the map loads in \SI{1.07}{s} over 4G, against limits of \SI{120}{s} and \SI{3}{s}. \textit{Conclusion:} the quality process met the measured requirements with margin and caught defects that would have reached production; concurrent capacity and comprehension by real users remain to be verified.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -78,11 +78,65 @@ El litoral peruano, bajo la influencia del sistema de la corriente de Humboldt, 
 
 IMARPE mide a diario la temperatura del mar en sus laboratorios costeros y publica la anomalía en la Plataforma Nacional de Datos Abiertos~\cite{imarpe_dataset}. El dato es público, pero llega como un archivo de más de cien mil filas, sin clasificar y con retrasos y huecos que un lector no especialista no puede advertir. No existe tampoco un mecanismo que avise a quien sigue una zona concreta cuando la temperatura se aparta de lo normal de forma sostenida.
 
-OLA (Observatorio Litoral de Anomalías térmicas) responde a esa brecha con una aplicación web móvil primero que traduce el dato a un lenguaje sencillo. El proyecto es además el trabajo práctico del curso de Calidad de Software, por lo que su objetivo secundario es demostrar un proceso de calidad aplicado a lo largo de todo el desarrollo. OLA es una herramienta complementaria: no reemplaza los boletines de IMARPE ni pronostica eventos El Niño, función que corresponde al ENFEN~\cite{enfen2024}.
+OLA (Observatorio Litoral de Anomalías térmicas) responde a esa brecha con una aplicación web móvil primero que traduce el dato a un lenguaje sencillo, lo ubica en un mapa, lo proyecta a pocos días y avisa a quien sigue una zona. Como trabajo práctico del curso de Calidad de Software, la aplicación se construye bajo un proceso de aseguramiento de la calidad aplicado a lo largo de todo el desarrollo, y es la relación entre ese proceso y la calidad del producto resultante lo que este informe evalúa. OLA es una herramienta complementaria: no reemplaza los boletines de IMARPE ni pronostica eventos El Niño, función que corresponde al ENFEN~\cite{enfen2024}.
 
-Las contribuciones de este avance son: (i) un catálogo de requisitos trazable, refinado a partir del análisis del dataset real; (ii) un sistema funcional que implementa los ocho requisitos funcionales comprometidos; y (iii) evidencia cuantitativa de calidad (pruebas, cobertura, rendimiento y accesibilidad) vinculada a cada requisito.
+Las contribuciones de este avance son: (i) un catálogo de requisitos trazable, refinado a partir del análisis del dataset real; (ii) una aplicación funcional que implementa los ocho requisitos funcionales comprometidos; y (iii) evidencia cuantitativa de calidad (pruebas, cobertura, rendimiento y accesibilidad) vinculada a cada requisito.
 
-El resto del informe se organiza así: la Sección~\ref{sec:marco} resume el marco teórico; la~\ref{sec:metodo}, la metodología; la~\ref{sec:req}, los requisitos; la~\ref{sec:diseno}, la arquitectura y los algoritmos; la~\ref{sec:avance}, el avance del producto; la~\ref{sec:eval}, la evaluación de calidad; y las Secciones~\ref{sec:disc} y~\ref{sec:concl}, la discusión y las conclusiones.
+El resto del informe se organiza así: la Sección~\ref{sec:plan} plantea el problema, las preguntas, los objetivos y las variables; la~\ref{sec:marco} resume el marco teórico; la~\ref{sec:metodo}, la metodología; la~\ref{sec:req}, los requisitos; la~\ref{sec:diseno}, la arquitectura y los algoritmos; la~\ref{sec:avance}, el avance de la aplicación; la~\ref{sec:eval}, la evaluación de calidad; la~\ref{sec:disc}, la discusión; y las Secciones~\ref{sec:concl} y~\ref{sec:recom}, las conclusiones y las recomendaciones.
+
+% ---------------------------------------------------------------------
+\section{Planteamiento del problema}\label{sec:plan}
+
+\subsection{Problema}
+El dato de ATSM existe y es público, pero no llega a quien lo necesita: no está clasificado, sus retrasos y huecos no son evidentes y nadie avisa cuando una zona entra en una anomalía sostenida. A la vez, un sistema que informa sobre el mar a comunidades pesqueras solo es útil si es correcto, rápido en un celular con red móvil y accesible; un dato mal clasificado o un aviso que no llega es peor que no tener sistema. El problema tiene así dos caras: construir la aplicación y asegurar que su calidad sea verificable.
+
+\subsection{Variables}
+El estudio relaciona dos variables (Tabla~\ref{tab:var}). La \emph{variable~1} (independiente) es el desarrollo de la aplicación web OLA bajo un proceso de aseguramiento de la calidad, observado en sus prácticas: requisitos trazables, pruebas por capas y control de cambios. La \emph{variable~2} (dependiente) es la calidad del producto de software según ISO/IEC~25010~\cite{iso25010}, medida en las características que la especificación de OLA compromete.
+
+\begin{table}[!t]
+\centering
+\caption{Operacionalización de las variables}
+\label{tab:var}
+\footnotesize
+\begin{tabular}{@{}L{2.2cm}L{5.6cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Indicadores}\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Variable 1: desarrollo de OLA bajo aseguramiento de la calidad}}\\
+Requisitos & Requisitos especificados con ficha y criterio de aceptación; cambios registrados con motivo\\
+Verificación & Pruebas automatizadas por capa; cobertura de sentencias; análisis estático\\
+Defectos & Defectos detectados antes de producción\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Variable 2: calidad del producto (ISO/IEC 25010)}}\\
+Adecuación funcional & Requisitos funcionales verificados sobre comprometidos\\
+Eficiencia de desempeño & Tiempo de carga del mapa con 4G ($\le$\SI{3}{s}); tiempo de importación ($\le$\SI{120}{s}/año)\\
+Capacidad de interacción & Violaciones serias de WCAG~2.2~AA; estados no comunicados solo por color\\
+Fiabilidad & Fecha del último dato visible; zonas sin datos recientes señaladas\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preguntas}
+\textbf{Pregunta general.} ¿En qué medida el desarrollo de la aplicación web OLA bajo un proceso de aseguramiento de la calidad (variable~1) permite obtener un producto que cumpla los atributos de calidad comprometidos según ISO/IEC~25010 (variable~2)?
+
+\textbf{Preguntas específicas.}
+\begin{enumerate}
+\item[PE1.] ¿Qué proporción de los requisitos funcionales comprometidos queda implementada y verificada con pruebas automatizadas (adecuación funcional)?
+\item[PE2.] ¿Cumple la aplicación los límites de tiempo de carga del mapa y de importación del dataset real (eficiencia de desempeño)?
+\item[PE3.] ¿Cumple la interfaz el nivel WCAG~2.2~AA sin comunicar ningún estado solo por color (capacidad de interacción)?
+\item[PE4.] ¿Qué defectos detecta el proceso de calidad antes de que lleguen a producción, y qué cambios de requisitos provoca el análisis de los datos reales?
+\end{enumerate}
+
+\subsection{Objetivos}
+\textbf{Objetivo general.} Desarrollar la aplicación web OLA para el monitoreo, la proyección y la alerta temprana de la ATSM en el litoral peruano bajo un proceso de aseguramiento de la calidad, y determinar en qué medida ese proceso permite cumplir los atributos de calidad comprometidos según ISO/IEC~25010.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}
+\item[OE1.] Implementar y verificar con pruebas automatizadas los ocho requisitos funcionales de OLA.
+\item[OE2.] Medir el tiempo de carga del mapa con red 4G y el tiempo de importación del dataset completo frente a los límites especificados.
+\item[OE3.] Evaluar la accesibilidad de todas las pantallas frente a WCAG~2.2~AA.
+\item[OE4.] Identificar los defectos detectados por el proceso de pruebas y los requisitos modificados por el análisis del dataset real.
+\end{enumerate}
 
 % ---------------------------------------------------------------------
 \section{Marco teórico y trabajos relacionados}\label{sec:marco}
@@ -334,11 +388,29 @@ La lección más útil fue leer los datos reales antes de diseñar. Cinco de los
 Entre las limitaciones actuales están: la capacidad de 50 usuarios concurrentes no se ha verificado con una prueba de carga; no hay integración continua y las pruebas se ejecutan en local; la importación es solo manual; los modelos de proyección son deliberadamente simples y no constituyen un pronóstico; y cuatro pantallas conservan el estilo anterior al rediseño.
 
 % ---------------------------------------------------------------------
-\section{Conclusiones y trabajo futuro}\label{sec:concl}
+\section{Conclusiones}\label{sec:concl}
 
-OLA transforma un dataset público de difícil lectura en información útil para la pesca artesanal: el estado térmico de cada zona, su historia, una estimación de los próximos días y avisos cuando una anomalía se sostiene. Al Hito~1, los ocho requisitos funcionales están implementados y trazados a 943 pruebas automatizadas, y los requisitos de rendimiento y accesibilidad se cumplen con holgura.
+\textbf{Conclusión general.} El desarrollo de OLA bajo un proceso de aseguramiento de la calidad permitió obtener, al Hito~1, una aplicación que cumple todos los atributos de calidad que se midieron: transforma un dataset público de difícil lectura en el estado térmico de cada zona, su historia, una estimación de los próximos días y avisos cuando una anomalía se sostiene. La relación entre ambas variables se apoya en evidencia trazable, aunque la capacidad concurrente y la comprensión por usuarios reales aún no se han medido.
 
-Para el Hito~2 se prevé ejecutar una prueba de carga que verifique la capacidad concurrente, incorporar integración continua, extender el rediseño a las pantallas restantes y validar la comprensión de la interfaz con usuarios reales del perfil de pescador artesanal.
+\textbf{Conclusiones específicas.}
+\begin{enumerate}
+\item[C1.] (OE1) Los ocho requisitos funcionales (100\,\%) están implementados y verificados por 943 pruebas automatizadas distribuidas en cinco suites, con una cobertura del 95\,\% de las sentencias del backend.
+\item[C2.] (OE2) La eficiencia de desempeño supera los límites con holgura: el mapa se muestra en \SI{1.07}{s} con 4G frente a \SI{3}{s}, y los 56~años del dataset se importan en \SI{11.8}{s}, cuando el límite era de \SI{120}{s} por cada año.
+\item[C3.] (OE3) Ninguna pantalla presenta violaciones serias de WCAG~2.2~AA, los estados se comunican con color, símbolo y texto, y las series comparadas siguen siendo distinguibles con deuteranopía.
+\item[C4.] (OE4) El análisis del dataset real modificó cinco de los ocho requisitos antes de escribir código, y las pruebas detectaron defectos que habrían llegado a producción, incluidos dos del propio proceso de pruebas que las hacían pasar sin verificar nada.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Recomendaciones}\label{sec:recom}
+
+\begin{enumerate}
+\item[R1.] Ejecutar una prueba de carga que verifique la capacidad de 50 usuarios concurrentes, único requisito no funcional comprometido que aún no tiene evidencia.
+\item[R2.] Incorporar integración continua que ejecute en cada cambio las mismas puertas de calidad usadas en local (pruebas, cobertura mínima, ruff, mypy y axe), para que la evidencia no dependa de ejecuciones manuales.
+\item[R3.] Validar la comprensión de la interfaz con usuarios reales del perfil de pescador artesanal, de modo que la capacidad de interacción se mida también con personas y no solo con herramientas automáticas.
+\item[R4.] Automatizar la importación periódica del dataset de IMARPE, para que la vigencia del dato no dependa de una carga manual.
+\item[R5.] Extender el rediseño móvil primero a las cuatro pantallas que conservan el estilo anterior.
+\item[R6.] Para proyectos similares, analizar los datos reales antes de cerrar los requisitos y verificar periódicamente que cada herramienta de calidad revisa lo que se cree que revisa.
+\end{enumerate}
 
 % ---------------------------------------------------------------------
 \section*{Agradecimientos}

@@ -3,7 +3,8 @@
 %% Copia modificada de IEEEtran.bst 1.14 para el informe OLA (no es la
 %% version oficial de Michael Shell). Cambios: conectores en espanol
 %% ("y", "en"), sin coma serial antes de "y" y prefijo de URL
-%% "[En linea]. Disponible:". El resto del archivo no cambia.
+%% "[En linea]. Disponible:" y campo doi impreso como ", doi: ..." en
+%% articulos y actas de congreso. El resto del archivo no cambia.
 %%
 %% Original: IEEEtran.bst
 %% BibTeX Bibliography Style file for IEEE Journals and Conferences (unsorted)
@@ -268,6 +269,7 @@ ENTRY
     chapter
     day
     dayfiled
+    doi
     edition
     editor
     howpublished
@@ -1939,6 +1941,18 @@ FUNCTION {format.url}
 % Note: In many journals, the IEEE (or the authors) tend not to show the number
 % for articles, so the display of the number is controlled here by the
 % switch "is.use.number.for.article"
+FUNCTION {format.doi}
+{ doi empty$
+    { "" }
+    { this.to.prev.status
+      this.status.std
+      punct.period 'this.status.punct :=
+      "doi: \href{https://doi.org/" doi * "}{" * doi * "}" *
+      cap.yes 'status.cap :=
+    }
+  if$
+}
+
 FUNCTION {article}
 { std.status.using.comma
   start.entry
@@ -1951,6 +1965,7 @@ FUNCTION {article}
   format.number.if.use.for.article output
   format.pages output
   format.date "year" output.warn
+  format.doi output
   format.note output
   format.url output
   fin.entry
@@ -2079,6 +2094,7 @@ FUNCTION {inproceedings}
   if$
   format.paper output
   format.pages output
+  format.doi output
   format.note output
   format.url output
   fin.entry

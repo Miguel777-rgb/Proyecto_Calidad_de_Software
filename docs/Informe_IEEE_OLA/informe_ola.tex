@@ -1,10 +1,12 @@
 % =====================================================================
-%  Informe de avance del producto de software — Proyecto OLA
+%  Informe del proyecto OLA (Observatorio Litoral de Anomalías Térmicas)
 %  Formato IEEE (IEEEtran, modalidad conference) en español.
 %  Compilar: pdflatex -> bibtex -> pdflatex -> pdflatex
 %  (en Overleaf basta con subir la carpeta completa y compilar)
 %  La bibliografía usa IEEEtran-es.bst, copia de IEEEtran.bst con los
-%  conectores en español.
+%  conectores en español y el DOI impreso.
+%  Las figuras 2 a 4 son los PDF vectoriales originales del informe
+%  revisado por la docente; las capturas de la Fig. 1 salen del mismo PDF.
 % =====================================================================
 \documentclass[conference,a4paper]{IEEEtran}
 \IEEEoverridecommandlockouts
@@ -19,27 +21,16 @@
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{array}
 \usepackage{siunitx}
-\sisetup{output-decimal-marker={.},group-separator={,},group-minimum-digits=4}
-\usepackage[table]{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
-\floatname{algorithm}{Algoritmo}
-\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
-\algrenewcommand\algorithmicensure{\textbf{Salida:}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\definecolor{abisal}{HTML}{0A2530}
-\definecolor{marea}{HTML}{1F6F80}
-\definecolor{espuma}{HTML}{E3EEF0}
 
 \begin{document}
 
@@ -56,47 +47,79 @@ Curso de Calidad de Software (3.8.2.21) --- Docente: Maribel Molina Barriga}
 
 % ---------------------------------------------------------------------
 \begin{abstract}
-\textit{Problema:} el Instituto del Mar del Perú (IMARPE) publica como dato abierto la anomalía diaria de la temperatura superficial del mar (ATSM) de sus laboratorios costeros, pero como un archivo de más de cien mil filas, sin clasificar y sin ningún mecanismo de aviso, que solo aprovechan los especialistas. \textit{Objetivo:} el informe evaluó en qué medida el desarrollo de OLA bajo un proceso de aseguramiento de la calidad (variable~1) permitió obtener un producto que cumple los atributos de calidad comprometidos según ISO/IEC~25010 (variable~2). OLA es una aplicación web móvil dirigida a los pescadores artesanales y a las autoridades y gremios costeros que difunden el estado del mar. \textit{Aplicación:} OLA clasifica el estado térmico de los 10 laboratorios costeros en cálido, neutro o frío, lo muestra en un mapa interactivo, grafica y compara su histórico desde 1970, proyecta la tendencia de los próximos días y avisa a los usuarios suscritos cuando una zona mantiene una anomalía sostenida. \textit{Método:} investigación aplicada, de enfoque cuantitativo y diseño no experimental, con una medición al cierre del Hito~1 del curso; el desarrollo siguió Scrum, requisitos según IEEE~830 refinados con el análisis del dataset real y una estrategia de pruebas por capas, y los resultados se contrastaron con siete trabajos publicados desde 2023. \textit{Resultados:} los ocho requisitos funcionales están implementados y verificados por 943 pruebas automatizadas, con 95\,\% de cobertura en el backend y sin violaciones serias de WCAG~2.2~AA; con el dataset completo (\num{125701} registros) la importación tarda \SI{11.8}{s} y el mapa se muestra en \SI{1.07}{s} con 4G, frente a límites de \SI{120}{s} y \SI{3}{s}; el proceso registró al menos 21 defectos antes de que llegaran a los usuarios, uno de ellos crítico. \textit{Conclusión:} el desarrollo bajo aseguramiento de la calidad permitió cumplir con holgura todos los atributos medidos; como el diseño no tiene grupo de comparación, la relación entre ambas variables es descriptiva y no causal, y quedan por verificar la capacidad concurrente y la comprensión con usuarios reales.
+\textit{Contexto:} un observatorio de temperatura marina debía comunicar con claridad la vigencia de sus datos y sostener sus funciones ante cambios del software. \textit{Objetivo:} el estudio evaluó en qué medida el aseguramiento de la calidad aplicado en el desarrollo del Observatorio Litoral de Anomalías Térmicas (OLA), un sistema web y Android de monitoreo del litoral peruano, se relacionó con la calidad del producto según ISO/IEC~25010, con un subestudio de la mantenibilidad de su módulo de avisos. \textit{Método:} se realizó una evaluación sistemática de los registros de verificación del producto, una comparación de dos diseños del módulo de avisos y una recopilación de artículos publicados desde 2023; se examinaron requisitos verificables, cobertura de sentencias, defectos, tiempos de carga y disponibilidad. \textit{Público:} el sistema se dirigió a los pescadores artesanales del litoral peruano y a las autoridades y gremios costeros que difundían el estado del mar. \textit{Resultados:} el corte del 28 de septiembre de 2026 registró \num{1302} pruebas automatizadas y 33 defectos corregidos. Las cuatro capas superaron sus objetivos de cobertura y la mediana de carga del mapa web fue de \SI{0.88}{s}, frente a un límite de \SI{3}{s}. En el subestudio, al incorporar un canal de avisos, los archivos intervenidos pasaron de siete a cinco y las líneas preexistentes reescritas o eliminadas pasaron de trece a cuatro. En cinco corridas por diseño, la mediana de la misma suite de integración varió de \num{12.83} a \SI{12.70}{s}. \textit{Conclusión:} el aseguramiento de la calidad aplicado se asoció con el cumplimiento de todos los umbrales observados y con una menor propagación del cambio en el escenario estudiado; como el diseño no incluyó un grupo de comparación, la relación fue descriptiva y no causal, y la estabilidad operativa, el rendimiento bajo concurrencia y la calidad en uso quedaron fuera de la evidencia disponible.
 \end{abstract}
 
 \begin{IEEEkeywords}
-aseguramiento de la calidad, anomalía de la temperatura superficial del mar, calidad de software, ingeniería de requisitos, ISO/IEC 25010, pruebas automatizadas, sistemas de alerta temprana, accesibilidad web.
-\end{IEEEkeywords}
-
-\renewcommand{\abstractname}{Abstract}
-\begin{abstract}
-\textit{Problem:} the Peruvian Sea Institute (IMARPE) publishes the daily sea surface temperature anomaly (SSTA) of its coastal laboratories as open data, but as an unclassified file of over one hundred thousand rows with no alert mechanism, usable only by specialists. \textit{Objective:} the report assessed to what extent developing OLA under a quality assurance process (variable~1) yielded a product that meets the committed ISO/IEC~25010 quality attributes (variable~2). OLA is a mobile-first web application aimed at artisanal fishers and at the coastal authorities and fishers' associations that relay the state of the sea. \textit{Application:} OLA classifies the thermal state of Peru's 10 coastal laboratories as warm, neutral or cold, shows it on an interactive map, charts and compares their history since 1970, projects the short-term trend and alerts subscribed users when a zone shows a sustained anomaly. \textit{Method:} applied, quantitative, non-experimental research with a single measurement at the end of the course's first milestone; development followed Scrum, IEEE~830 requirements refined by analysing the real dataset and a layered testing strategy, and the results were contrasted with seven works published since 2023. \textit{Results:} all eight functional requirements are implemented and verified by 943 automated tests, with 95\,\% backend coverage and no serious WCAG~2.2~AA violations; the full dataset (\num{125701} records) imports in \SI{11.8}{s} and the map loads in \SI{1.07}{s} over 4G, against limits of \SI{120}{s} and \SI{3}{s}; the process logged at least 21 defects before they reached users, one of them critical. \textit{Conclusion:} developing under quality assurance met every measured attribute with margin; since the design has no comparison group, the relationship between the two variables is descriptive rather than causal, and concurrent capacity and comprehension by real users remain to be verified.
-\end{abstract}
-
-\begin{IEEEkeywords}
-quality assurance, sea surface temperature anomaly, software quality, requirements engineering, ISO/IEC 25010, automated testing, early warning systems, web accessibility.
+aseguramiento de la calidad, evaluación empírica, mantenibilidad, pruebas de regresión, trazabilidad, monitoreo costero.
 \end{IEEEkeywords}
 
 % ---------------------------------------------------------------------
 \section{Introducción}
 
-El litoral peruano, bajo la influencia del sistema de la corriente de Humboldt, es muy sensible a las variaciones de la temperatura del mar. Un calentamiento o enfriamiento sostenido altera la disponibilidad de los recursos pesqueros y, con ella, la economía de miles de pescadores artesanales. El Niño Costero de 2017 afectó la salud y el bienestar de unos 1.9 millones de peruanos, causó 169 muertes y restó 1.5 puntos porcentuales al crecimiento del PIB de ese año; los modelos climáticos globales no lograron predecirlo ni con un mes de anticipación~\cite{yglesias2023}.
+El calentamiento extremo del océano costero tuvo efectos que trascendieron la temperatura superficial. Para el episodio de 2023 frente a Perú y Ecuador, Peng et al. identificaron mecanismos de interacción entre el océano y la atmósfera que explicaron la intensificación del calentamiento regional~\cite{peng2024}. Seis años antes, El Niño Costero de 2017 había afectado a unos 1,9 millones de peruanos, y las barreras de lenguaje y una difusión inadecuada impidieron que la población entendiera los pronósticos y las alertas~\cite{yglesias2023}. Las mediciones diarias de anomalía de temperatura superficial del mar (ATSM) del Instituto del Mar del Perú (IMARPE) permitieron examinar la desviación local respecto de una referencia climatológica~\cite{imarpe_dataset}. La calidad del software que presentó esas mediciones importó porque una fecha mal interpretada, un valor importado de forma incorrecta o un aviso duplicado podían cambiar la lectura operativa de una zona.
 
-IMARPE mide a diario la temperatura del mar en sus laboratorios costeros y publica la anomalía en la Plataforma Nacional de Datos Abiertos~\cite{imarpe_dataset}. El dato es público, pero llega como un archivo de más de cien mil filas, sin clasificar y con retrasos y huecos que un lector no especialista no puede advertir. No existe tampoco un mecanismo que avise a quien sigue una zona concreta cuando la temperatura se aparta de lo normal de forma sostenida.
+El Observatorio Litoral de Anomalías Térmicas (OLA) transformó el archivo de mediciones en un mapa de diez laboratorios costeros, con históricos, comparaciones, estimaciones de tendencia y avisos de anomalías sostenidas. La web ofreció esas consultas, y la aplicación Android del corte evaluado añadió acceso al último estado guardado sin conexión, además de cuenta y selección de zonas. El sistema se dirigió a los pescadores artesanales y a las autoridades y gremios costeros que difundían el estado del mar. Los umbrales de OLA fueron reglas operativas del producto, ya que la detección científica de olas de calor marinas dependía de la definición del evento y de la referencia climatológica~\cite{capotondi2024}. El alcance de OLA se limitó al seguimiento local y a estimaciones orientativas de corto plazo.
 
-OLA (Observatorio Litoral de Anomalías térmicas) responde a esa brecha con una aplicación web móvil primero que traduce el dato a un lenguaje sencillo, lo ubica en un mapa, lo proyecta a pocos días y avisa a quien sigue una zona. Se construye como trabajo práctico del curso de Calidad de Software, bajo un proceso de aseguramiento de la calidad aplicado durante todo el desarrollo, y este informe corresponde a su primer hito de control (Hito~1). OLA es una herramienta complementaria: no reemplaza los boletines de IMARPE ni pronostica eventos El Niño, función que corresponde al ENFEN~\cite{enfen2024}.
+Los trabajos previos abordaron partes de este problema por separado. En el monitoreo del mar, Pereiro et al.~\cite{pereiro2024} construyeron un portal con alertas de olas de calor marinas para granjas acuícolas, y Hobday et al.~\cite{hobday2024} comunicaron pronósticos de olas de calor al sector pesquero australiano; ambos atendieron a usuarios técnicos o empresariales. En la pesca artesanal peruana, la mayoría de las embarcaciones usaba el celular en lugar de la radio~\cite{enepa2025}, y en la India los pescadores tradicionales pedían pronósticos locales y accionables~\cite{martin2024}. En calidad de software, Moumane et al.~\cite{moumane2024} evaluaron con ISO/IEC~25010 aplicaciones móviles ya terminadas; Khatami y Zaidman~\cite{khatami2024} observaron que los proyectos de código abierto no solían aplicar todas sus prácticas de aseguramiento de la calidad a la vez y con intensidad; Frattini et al.~\cite{frattini2023} propusieron juzgar los requisitos por su efecto en las actividades posteriores; y Greca et al.~\cite{greca2023} documentaron una brecha entre la investigación en pruebas de regresión y su adopción en sistemas reales. No se halló un trabajo que relacionara, en un mismo producto, el aseguramiento de la calidad con los atributos ISO/IEC~25010 de un sistema que llevara la ATSM costera a la pesca artesanal.
 
-Los trabajos recientes resuelven partes de este problema por separado. En el monitoreo del mar, Pereiro et al.~\cite{pereiro2024} construyeron un portal con alertas de olas de calor marinas para dos granjas acuícolas de Irlanda y España, y Hobday et al.~\cite{hobday2024} comunicaron pronósticos de olas de calor al sector pesquero australiano mediante sesiones informativas; ambos atienden a usuarios técnicos o empresariales. Del lado de los usuarios, Martin~\cite{martin2024} encontró que los pescadores tradicionales del suroeste de la India ya reciben avisos por televisión y celular, pero piden pronósticos locales que puedan convertir en decisiones. En calidad de software, Moumane et al.~\cite{moumane2024} evaluaron con ISO/IEC~25010 aplicaciones móviles ya terminadas, y Khatami y Zaidman~\cite{khatami2024} observaron que los proyectos de código abierto por lo general no aplican todas sus prácticas de aseguramiento de la calidad a la vez y con intensidad. En la búsqueda realizada (Sección~\ref{sec:busq}) no se halló un trabajo que lleve la ATSM costera del Perú a la pesca artesanal ni que mida, durante el desarrollo, cómo un proceso de calidad se refleja en los atributos ISO/IEC~25010 del producto.
-
-Ese vacío da lugar a la pregunta central del informe: ¿en qué medida el desarrollo de OLA bajo un proceso de aseguramiento de la calidad permite obtener un producto que cumpla los atributos de calidad comprometidos según ISO/IEC~25010? En correspondencia, el objetivo general es determinar en qué medida ese desarrollo permite cumplir dichos atributos. La Sección~\ref{sec:plan} desglosa la pregunta y el objetivo en cuatro preguntas y cuatro objetivos específicos.
-
-Las contribuciones de este avance son: (i) un catálogo de requisitos trazable, refinado a partir del análisis del dataset real; (ii) una aplicación funcional que implementa los ocho requisitos funcionales comprometidos; y (iii) evidencia cuantitativa de calidad (pruebas, cobertura, rendimiento, accesibilidad y defectos) vinculada a cada requisito.
-
-El resto del informe se organiza así: la Sección~\ref{sec:plan} plantea el problema, las variables, las preguntas y los objetivos; la~\ref{sec:marco} resume el marco teórico y los trabajos relacionados; la~\ref{sec:metodo} describe los métodos y materiales; la~\ref{sec:req}, los requisitos; la~\ref{sec:diseno}, la arquitectura y los algoritmos; la~\ref{sec:avance}, el avance de la aplicación; la~\ref{sec:eval}, la evaluación de calidad; la~\ref{sec:disc} discute los resultados de cada objetivo específico; y las Secciones~\ref{sec:concl} y~\ref{sec:recom} presentan las conclusiones y las recomendaciones.
+En ese contexto, un recuento elevado de pruebas podía coexistir con criterios sin verificar, y una cobertura elevada podía coexistir con oráculos insuficientes. Por ello, la pregunta de investigación fue: ¿en qué medida el aseguramiento de la calidad aplicado en el desarrollo de OLA se relacionó con la calidad del producto según ISO/IEC~25010? En correspondencia, el objetivo general fue determinar en qué medida el aseguramiento de la calidad aplicado en el desarrollo de OLA se relacionó con la calidad del producto según ISO/IEC~25010. Los objetivos específicos fueron los siguientes:
+\begin{enumerate}
+\item[OE1.] Evaluar la evidencia que respaldó los requisitos y los umbrales de adecuación funcional, eficiencia de desempeño, fiabilidad y capacidad de interacción en el corte evaluado.
+\item[OE2.] Caracterizar los defectos registrados según su severidad y su canal de detección.
+\item[OE3.] Comparar, entre el diseño base y el refactorizado, el alcance de incorporar un canal de avisos y la duración de la misma suite de integración (mantenibilidad).
+\end{enumerate}
 
 % ---------------------------------------------------------------------
-\section{Planteamiento del problema}\label{sec:plan}
+\section{Marco de evaluación y trabajos relacionados}\label{sec:marco}
 
-\subsection{Problema}
-El dato de ATSM existe y es público, pero no llega a quien lo necesita: no está clasificado, sus retrasos y huecos no son evidentes y nadie avisa cuando una zona entra en una anomalía sostenida. A la vez, un sistema que informa sobre el mar a comunidades pesqueras solo es útil si es correcto, rápido en un celular con red móvil y accesible; un dato mal clasificado o un aviso que no llega es peor que no tener sistema. El problema tiene así dos caras: construir la aplicación y asegurar que su calidad sea verificable.
+\subsection{Calidad del producto y su evaluación}
+ISO/IEC~25010:2023 definió un modelo de calidad de producto con nueve características, entre ellas la capacidad de interacción, que sustituyó a la usabilidad de la edición de 2011~\cite{iso25010}. ISO/IEC~25040:2024 aportó un marco para definir y organizar evaluaciones~\cite{iso25040}. En este estudio, ambas normas se usaron para organizar la pregunta y los objetivos, vincular indicadores a características y delimitar afirmaciones. Se seleccionaron la adecuación funcional, la eficiencia de desempeño, la fiabilidad, la capacidad de interacción y la mantenibilidad, porque eran las características para las que existía evidencia registrada, y la evaluación del producto se circunscribió a esa evidencia.
+
+Moumane et al. evaluaron con ISO/IEC~25010 e ISO/IEC~25023 tres aplicaciones móviles de salud reproductiva y recomendaron aplicar esos requisitos de calidad durante todo el desarrollo~\cite{moumane2024}. En este estudio se consideró que esa recomendación era aplicable a OLA, cuyo plan de calidad fijó umbrales por característica y capa antes del corte y los verificó con pruebas automatizadas, en lugar de dejar la evaluación para el final.
+
+\subsection{Requisitos, pruebas y defectos}
+El programa CPRE de IREB describió las plantillas de formulario, con campos predefinidos para documentar un requisito o un caso de uso~\cite{ireb2026}. En consecuencia, los requisitos de OLA se documentaron en fichas con sus atributos y criterios de aceptación. Frattini et al. propusieron juzgar la calidad de un requisito por su efecto en las actividades que lo usaban, como el diseño y las pruebas~\cite{frattini2023}; por ello, en este estudio se valoró que la especificación registrara los cambios motivados por el análisis del archivo y que la trazabilidad relacionara cada requisito con código y pruebas.
+
+El programa CTFL de ISTQB describió la pirámide de pruebas, con muchas pruebas unitarias, menos de integración y pocas de extremo a extremo~\cite{istqb2024}. Siguiendo ese principio, las nueve suites de OLA se organizaron por capa, desde las pruebas unitarias del servidor hasta los flujos de extremo a extremo en la web y en Android. Greca et al. documentaron una brecha entre la motivación práctica de los métodos de regresión y su evaluación o adopción en sistemas reales~\cite{greca2023}. A juicio de los investigadores, esa brecha justificó reportar la tarea concreta, el conjunto de pruebas comparable y los resultados divergentes del subestudio de avisos, y no solo sus resultados favorables.
+
+Khatami y Zaidman analizaron 1454 proyectos Java de código abierto y hallaron que, por lo general, no aplicaban todas sus prácticas de aseguramiento de la calidad a la vez y con intensidad, y que esas prácticas se correlacionaban débilmente entre sí~\cite{khatami2024}. Por ello, en este estudio el aseguramiento de la calidad se observó como un conjunto de prácticas (criterios de aceptación, cobertura por capa, revisión, bitácora de defectos y refactorización) y no como una práctica aislada.
+
+\subsection{Accesibilidad}
+Para la accesibilidad web se tomó WCAG~2.2 como referencia de los criterios aplicables~\cite{wcag22}. Pool comparó nueve herramientas automáticas de accesibilidad y encontró que cada una informaba problemas que las demás no detectaban~\cite{pool2023}; en consecuencia, el recuento de hallazgos graves de axe se interpretó como una señal de regresión y no como una evaluación integral. Jamil y Denes estudiaron la accesibilidad de interfaces para personas con daltonismo mediante la simulación de deficiencias de la visión del color~\cite{jamil2024}; con el mismo método se verificó que las series comparadas de OLA siguieran siendo distinguibles con deuteranopía.
+
+\subsection{Reproducibilidad de la evidencia}
+Martín del Pico et al. mostraron cómo convertir principios de reutilización del software de investigación en indicadores que se podían comprobar de forma automatizada~\cite{martindelpico2024}. Para preservar esa relación entre afirmación y evidencia, este estudio identificó las revisiones, las fuentes de datos, los casos de prueba, los controles observados y los límites de los registros. La documentación del entorno y de la versión respondió también a las recomendaciones de Wilkinson et al. para reutilizar flujos computacionales~\cite{wilkinson2025}.
+
+\subsection{Información marina para comunidades pesqueras}
+En la Cuarta Encuesta Estructural de la Pesquería Artesanal (ENEPA~IV), solo el 29,9\,\% de las embarcaciones tenía radio a bordo, porque la mayoría usaba el celular~\cite{enepa2025}. Ese dato respaldó que OLA se ofreciera como web adaptada al celular y como aplicación Android con lectura sin conexión. Yglesias et al. atribuyeron parte del daño de 2017 a las barreras de lenguaje y a la difusión inadecuada de las alertas~\cite{yglesias2023}; por ello, OLA comunicó los estados con palabras de la costa en lugar de términos técnicos. Martin estudió a pescadores tradicionales de Thiruvananthapuram (India), que recibían avisos por televisión y celular, pero pedían pronósticos localizados y accionables, y que obtenían la información de riesgo de los pronosticadores oficiales, del departamento de pesca y de las autoridades de gestión de desastres~\cite{martin2024}. A partir de ese hallazgo, en este estudio se consideró que las autoridades y gremios costeros también formaban parte del público de OLA.
+
+Pereiro et al. describieron un portal de acceso abierto que combinó boyas, satélites y modelos para dos granjas acuícolas y emitió alertas de olas de calor marinas con umbrales acordados con los acuicultores~\cite{pereiro2024}. OLA adoptó la misma alerta por umbral, pero con otro público, la pesca artesanal, y otra fuente, los laboratorios costeros del IMARPE. Hobday et al. entregaron pronósticos de olas de calor al sector pesquero australiano y concluyeron que los usuarios valoraban una discusión franca de las fortalezas y debilidades del pronóstico, con sus supuestos e incertidumbre~\cite{hobday2024}. Por ello, las estimaciones de tendencia de OLA se presentaron como orientativas y con su nivel de confianza. En conjunto, estos trabajos ofrecieron alertas del mar para usuarios técnicos y evaluaciones de calidad hechas al final o en otros dominios; ninguno relacionó el proceso de calidad con los atributos del producto en un sistema dirigido a la pesca artesanal.
+
+% ---------------------------------------------------------------------
+\section{Métodos y Materiales}\label{sec:metodo}
+
+\subsection{Tipo, diseño y unidades de análisis}
+La investigación fue aplicada, con enfoque cuantitativo y diseño no experimental, descriptivo y retrospectivo. Las unidades de análisis fueron el producto OLA y el subsistema de avisos de su servidor. La evaluación fue sistemática: los mismos indicadores se extrajeron de cada registro existente según el procedimiento de la Sección~\ref{sec:proc}, y el trabajo consistió en volver a contar, verificar y resumir esos registros. Como la variable independiente no se manipuló frente a un grupo de comparación, los resultados describieron la relación entre las variables sin atribuirle causalidad. La comparación del subsistema de avisos se trató como un contraste descriptivo entre dos variantes de un mismo código base, con un escenario de extensión definido. Los cortes y las fuentes se presentaron en la Tabla~\ref{tab:corpus}.
+
+\begin{table*}[!t]
+\centering
+\caption{Corpus, revisiones y usos de la evidencia}
+\label{tab:corpus}
+\footnotesize
+\begin{tabular}{@{}L{3.0cm}L{5.2cm}L{8.6cm}@{}}
+\toprule
+\textbf{Unidad y corte} & \textbf{Revisión o artefacto} & \textbf{Uso y alcance}\\
+\midrule
+Producto, 28/09/2026 & Cierre Android \texttt{c1bbc8c}; plan de calidad, bitácora y trazabilidad & Resultados de web, servidor, código compartido y Android documentados al cierre. El identificador ubicó el registro de cierre móvil y no identificó por sí solo todos los binarios medidos.\\
+Avisos, 06/10/2026 & \texttt{d5c054f} frente a la misma base con el parche de refactorización; registros E-03, E-08, E-09 y E-10 & Diseño estático, conservación de la suite de integración, tiempos de ejecución e impacto de un canal adicional en dos variantes de laboratorio.\\
+Integración posterior & Cambio \texttt{f76a7fd}; instantánea local \texttt{3f871a7}, del 01/11/2026 & Verificación documental de la incorporación del rediseño y de controles automatizados. Los resultados de septiembre y octubre conservaron su revisión y condiciones de origen.\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \subsection{Variables}
-El estudio relaciona dos variables (Tabla~\ref{tab:var}). La \emph{variable~1} (independiente) es el desarrollo de la aplicación web OLA bajo un proceso de aseguramiento de la calidad, observado en sus prácticas: requisitos trazables, pruebas por capas y control de cambios. La \emph{variable~2} (dependiente) es la calidad del producto de software según ISO/IEC~25010~\cite{iso25010}, medida en cuatro de las características que la especificación de OLA compromete. La última columna de la tabla indica qué objetivo específico mide cada dimensión.
+La variable independiente fue el aseguramiento de la calidad aplicado en el desarrollo de OLA, observado en sus prácticas. La variable dependiente fue la calidad del producto según ISO/IEC~25010~\cite{iso25010}, medida en las cinco características seleccionadas. La Tabla~\ref{tab:var} presentó la operacionalización de ambas e indicó qué objetivo específico midió cada dimensión.
 
 \begin{table}[!t]
 \centering
@@ -107,384 +130,184 @@ El estudio relaciona dos variables (Tabla~\ref{tab:var}). La \emph{variable~1} (
 \toprule
 \textbf{Dimensión} & \textbf{Indicadores} & \textbf{OE}\\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Variable 1: desarrollo de OLA bajo aseguramiento de la calidad}}\\
-Requisitos & Requisitos especificados con ficha y criterio de aceptación; cambios registrados con motivo & OE4\\
-Verificación & Pruebas automatizadas por capa; cobertura de sentencias; análisis estático & OE1\\
-Defectos & Defectos detectados antes de producción, por severidad & OE4\\
+\multicolumn{3}{@{}l}{\textit{Independiente: aseguramiento de la calidad}}\\
+Requisitos y trazabilidad & Requisitos con criterio de aceptación; cambios registrados; relación requisito, código y prueba & OE1\\
+Verificación & Pruebas automatizadas por capa; cobertura de sentencias frente al objetivo SQA; análisis con axe & OE1\\
+Registro de defectos & Defectos por severidad y canal de detección; densidad; horas estimadas & OE2\\
+Diseño del módulo de avisos & Variante base frente a variante refactorizada & OE3\\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Variable 2: calidad del producto (ISO/IEC 25010)}}\\
-Adecuación funcional & Requisitos funcionales verificados sobre comprometidos & OE1\\
-Eficiencia de desempeño & Tiempo de carga del mapa con 4G ($\le$\SI{3}{s}); tiempo de importación ($\le$\SI{120}{s}/año) & OE2\\
-Capacidad de interacción & Violaciones serias de WCAG~2.2~AA; estados no comunicados solo por color & OE3\\
-Fiabilidad & Fecha del último dato visible; zonas sin datos recientes señaladas (RNF-14) & OE1\\
+\multicolumn{3}{@{}l}{\textit{Dependiente: calidad del producto (ISO/IEC 25010)}}\\
+Adecuación funcional & Requisitos funcionales implementados y verificados & OE1\\
+Eficiencia de desempeño & Carga del mapa web ($\le$\SI{3}{s}); arranque en Android ($\le$\SI{5}{s}); importación del archivo & OE1\\
+Fiabilidad & Disponibilidad en la ventana observada ($\ge$\SI{95}{\percent}) & OE1\\
+Capacidad de interacción & Hallazgos graves de axe & OE1\\
+Mantenibilidad & Archivos y módulos intervenidos; líneas reescritas; complejidad; acoplamiento; duración de la suite & OE3\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Preguntas}
-\textbf{Pregunta general.} ¿En qué medida el desarrollo de la aplicación web OLA bajo un proceso de aseguramiento de la calidad (variable~1) permite obtener un producto que cumpla los atributos de calidad comprometidos según ISO/IEC~25010 (variable~2)?
+\subsection{Sistema y contexto de verificación}\label{sec:sist}
+OLA se organizó como una aplicación web en React y TypeScript, una aplicación Android en React Native y Expo, una interfaz REST en Python y FastAPI y una base de datos PostgreSQL. Leaflet y MapLibre mostraron los mapas de la web y de la aplicación, respectivamente. La base térmica se obtuvo del archivo abierto del IMARPE~\cite{imarpe_dataset}. Para el contraste de avisos, la base de datos se ejecutó en un contenedor de pruebas. El despliegue web dispuso de una API y un frontend en contenedores detrás del mismo dominio HTTPS.
 
-\textbf{Preguntas específicas.}
-\begin{enumerate}
-\item[PE1.] ¿Qué proporción de los requisitos funcionales comprometidos queda implementada y verificada con pruebas automatizadas, y se cumple el requisito de fiabilidad del dato (adecuación funcional y fiabilidad)?
-\item[PE2.] ¿Cumple la aplicación los límites de tiempo de carga del mapa y de importación del dataset real (eficiencia de desempeño)?
-\item[PE3.] ¿Cumple la interfaz el nivel WCAG~2.2~AA sin comunicar ningún estado solo por color (capacidad de interacción)?
-\item[PE4.] ¿Qué defectos detecta el proceso de calidad antes de que lleguen a producción, y qué cambios de requisitos provoca el análisis de los datos reales?
-\end{enumerate}
+El equipo gestionó el proyecto con Scrum. El plan de calidad estableció criterios de aceptación, revisión de código y umbrales de cobertura por capa. La especificación registró cambios motivados por el análisis del archivo, entre ellos la necesidad de representar vacíos en las series y de distinguir la fecha de consulta de la fecha de la medición más reciente. La trazabilidad relacionó requisitos con código y pruebas. La Fig.~\ref{fig:capturas} situó las superficies web y Android a las que se refirieron los registros.
 
-\subsection{Objetivos}
-\textbf{Objetivo general.} Determinar en qué medida el desarrollo de la aplicación web OLA bajo un proceso de aseguramiento de la calidad permite cumplir los atributos de calidad comprometidos según ISO/IEC~25010.
-
-\textbf{Objetivos específicos.}
-\begin{enumerate}
-\item[OE1.] Implementar y verificar con pruebas automatizadas los ocho requisitos funcionales de OLA y su requisito de fiabilidad del dato (RNF-14).
-\item[OE2.] Medir el tiempo de carga del mapa con red 4G y el tiempo de importación del dataset completo frente a los límites especificados.
-\item[OE3.] Evaluar la accesibilidad de todas las pantallas frente a WCAG~2.2~AA.
-\item[OE4.] Identificar los defectos detectados por el proceso de pruebas y los requisitos modificados por el análisis del dataset real.
-\end{enumerate}
-
-% ---------------------------------------------------------------------
-\section{Marco teórico y trabajos relacionados}\label{sec:marco}
-
-\subsection{Anomalía térmica y El Niño Costero}
-La ATSM es la diferencia entre la temperatura medida y su valor climatológico para la misma fecha y lugar. En el Perú, el ENFEN define los eventos El Niño y La Niña costeros a partir del Índice Costero El Niño (ICEN), una media móvil de tres meses de la anomalía en la región Niño~1+2~\cite{reupo2024,enfen2024}. Como esa definición es mensual y regional, OLA no calcula el ICEN ni declara eventos: trabaja con la anomalía diaria de cada laboratorio y adopta un umbral configurable de $\pm$\SI{0.5}{\celsius} para separar el estado neutro de los estados cálido y frío.
-
-\subsection{Detección de eventos sostenidos}
-La literatura sobre olas de calor marinas define un evento como un periodo en que la temperatura supera un umbral durante al menos cinco días, y admite huecos cortos dentro del mismo evento~\cite{capotondi2024}. Por eso, en OLA un episodio de alerta exige una racha mínima de registros fuera del rango neutro (cinco por defecto) y tolera hasta dos días faltantes entre mediciones; la tolerancia hace falta porque el dataset de IMARPE tiene huecos frecuentes.
-
-\subsection{Información para comunidades pesqueras}
-En la pesca artesanal peruana, el celular es el medio de comunicación habitual: en la Cuarta Encuesta Estructural de la Pesquería Artesanal (ENEPA~IV, 2022--2023), solo el 29.9\,\% de las embarcaciones tenía radio a bordo, porque la mayoría usa el celular~\cite{enepa2025}. Además, durante El Niño Costero de 2017 las barreras de lenguaje y una difusión inadecuada impidieron que la población entendiera los pronósticos y las alertas, lo que dificultó la respuesta~\cite{yglesias2023}. Ambos hechos respaldan la decisión de diseñar OLA para el celular y de comunicar los estados con palabras de la costa en lugar de términos técnicos.
-
-\subsection{Calidad de software}
-La especificación de requisitos sigue IEEE~830 y las buenas prácticas de ISO/IEC/IEEE~29148. El programa CPRE de IREB describe las plantillas de formulario, que ofrecen campos predefinidos para documentar un requisito o un caso de uso~\cite{ireb2026}; en consecuencia, cada requisito de OLA se documentó en una ficha con sus atributos y su criterio de aceptación.
-
-ISO/IEC~25010:2023 organiza la calidad del producto en nueve características, entre ellas la capacidad de interacción, que sustituye a la usabilidad de la edición de 2011~\cite{iso25010}. Por ello, la variable~2 se operacionalizó con las características de la norma y no con criterios propios. El Hito~1 mide cuatro de ellas (Tabla~\ref{tab:var}); la seguridad y la flexibilidad, también comprometidas en la especificación, quedan fuera de esta medición.
-
-El programa CTFL de ISTQB describe la pirámide de pruebas: muchas pruebas unitarias rápidas, menos de integración y pocas de extremo a extremo~\cite{istqb2024}. Siguiendo ese principio, cada regla de OLA se verifica en la capa más baja posible, y las pruebas de extremo a extremo se reservan para lo que solo un navegador real puede comprobar (Sección~\ref{sec:verif}).
-
-La accesibilidad se mide contra WCAG~2.2~\cite{wcag22}. Jamil y Denes estudiaron la accesibilidad de interfaces para personas con daltonismo mediante la simulación de deficiencias de la visión del color~\cite{jamil2024}; con el mismo método se verificó que las series comparadas de OLA siguen siendo distinguibles con deuteranopía.
-
-\subsection{Trabajos relacionados}\label{sec:trab}
-Pereiro et al.~\cite{pereiro2024} describen un portal de acceso abierto que combina boyas, satélites y modelos para dos granjas acuícolas y emite alertas de olas de calor marinas con umbrales acordados con los acuicultores. De ese trabajo OLA toma la alerta por umbral sobre la temperatura del mar; se diferencia en su público, la pesca artesanal, y en su fuente, la red de laboratorios costeros de IMARPE.
-
-Hobday et al.~\cite{hobday2024} entregaron pronósticos de olas de calor a administradores e industria pesquera de Australia en sesiones informativas, y concluyeron que los usuarios valoran una discusión franca de las fortalezas y debilidades del pronóstico, con sus supuestos e incertidumbre. Por eso la proyección de OLA no muestra un solo valor: presenta dos estimaciones, su diferencia y un indicador de confianza (Sección~\ref{sec:proy}).
-
-Martin~\cite{martin2024} estudió a pescadores tradicionales de Thiruvananthapuram (India), que reciben avisos por televisión y celular, pero piden pronósticos localizados y accionables. Según el autor, esos pescadores obtienen la información de riesgo de los pronosticadores oficiales, del departamento de pesca y de las autoridades de gestión de desastres, y el estudio recomienda iniciativas de alerta temprana basadas en la comunidad. De ahí salen dos decisiones: OLA informa el estado por zona y avisa solo a quien la sigue, y cuenta entre su público a las autoridades y gremios costeros, que difunden el estado del mar en las caletas.
-
-Moumane et al.~\cite{moumane2024} evaluaron con ISO/IEC~25010 e ISO/IEC~25023 tres aplicaciones móviles de salud reproductiva y recomiendan aplicar esos requisitos de calidad durante todo el desarrollo. OLA sigue esa recomendación: cada característica medida tiene un límite en la especificación y pruebas automatizadas que lo comprueban, en lugar de una evaluación única al final.
-
-Frattini et al.~\cite{frattini2023} proponen juzgar la calidad de un requisito por su efecto en las actividades que lo usan, como el diseño y las pruebas. En consecuencia, cada criterio de aceptación de OLA se vinculó a pruebas que fallan si el comportamiento cambia, y cada cambio de requisito se registró con su motivo.
-
-Khatami y Zaidman~\cite{khatami2024} analizaron 1454 proyectos Java de código abierto y hallaron que por lo general no aplican todas sus prácticas de aseguramiento de la calidad a la vez y con intensidad, y que esas prácticas se correlacionan débilmente entre sí. Por ello, la variable~1 se observa como un conjunto de prácticas (requisitos trazables, pruebas por capas, análisis estático y registro de defectos) y no como una práctica aislada.
-
-Pool~\cite{pool2023} comparó nueve herramientas automáticas de accesibilidad y encontró que cada una informa problemas que las demás no detectan. Por eso axe se usa como puerta bloqueante en todas las pantallas de OLA, pero su resultado no se toma como prueba suficiente de accesibilidad.
-
-En suma, estos trabajos ofrecen alertas del mar para usuarios técnicos, evidencia de que los pescadores piden información local y evaluaciones de calidad hechas al final o en otros dominios. Ninguno lleva un dato costero a la pesca artesanal midiendo a la vez la calidad del producto durante su desarrollo, que es lo que este informe evalúa.
-
-% ---------------------------------------------------------------------
-\section{Métodos y Materiales}\label{sec:metodo}
-
-\subsection{Tipo y diseño de la investigación}
-La investigación es aplicada, porque busca resolver un problema práctico: llevar el dato de ATSM a la pesca artesanal con una aplicación de calidad verificable. Su enfoque es cuantitativo, ya que cada dimensión de las variables se mide con un indicador numérico o comprobable por pruebas automatizadas (Tabla~\ref{tab:var}). El diseño es no experimental y descriptivo, con una sola medición al cierre del Hito~1: la variable~1 no se manipula ni se compara con un desarrollo sin aseguramiento de la calidad, por lo que los resultados describen la relación entre ambas variables, pero no permiten atribuirle causalidad. La unidad de análisis es la aplicación OLA y su proceso de desarrollo.
-
-\subsection{Organización del trabajo}
-Scrum organiza el trabajo en sprints de duración fija, cada uno con un incremento que se revisa al cerrarlo~\cite{scrum2026}. Siguiendo ese marco, el equipo de cinco integrantes (un Product Owner, un Scrum Master que también actúa como responsable de QA y tres desarrolladores) dividió el semestre en siete sprints de dos semanas. El curso fija dos hitos de control: el Hito~1 (catálogo de requisitos y avance del producto), al que corresponde este informe, y el Hito~2 (artículo final, prototipo y presentación).
-
-\subsection{Ingeniería de requisitos}
-El catálogo inicial definió ocho requisitos funcionales (RF-01 a RF-08), el máximo que fija el enunciado del curso. Antes de escribir código se analizó el archivo real de IMARPE. Ese análisis reveló cinco hechos que la especificación daba por sentados de otra manera (Tabla~\ref{tab:dataset}). El catálogo pasó por seis versiones controladas, cada una registrada con fecha, requisito afectado y motivo; tres de ellas (1.2 a 1.4) responden a esos hallazgos y modifican cinco de los ocho requisitos.
-
-\begin{table}[!t]
+\begin{figure*}[!t]
 \centering
-\caption{Hallazgos del análisis del dataset y su efecto en los requisitos}
-\label{tab:dataset}
-\footnotesize
-\begin{tabular}{@{}L{3.6cm}L{4.2cm}@{}}
-\toprule
-\textbf{Hallazgo} & \textbf{Consecuencia}\\
-\midrule
-\num{125701} filas de 1970 a 2026, no las $\sim$\num{3650} previstas & Carga por lotes y agrupado automático de series (RF-05, RF-06, RF-08)\\
-Archivo UTF-8 con marca de orden de bytes & El importador lee \texttt{utf-8-sig}\\
-Matarani dejó de medir en 2016 & Estado «sin datos recientes» derivado de la fecha (RF-04)\\
-Huecos de hasta \num{1127} días & Racha contada por registros; la línea del gráfico se corta (RF-01, RF-05)\\
-El diccionario nombra un laboratorio inexistente en los datos & El catálogo de zonas se fija por migración y se rechazan laboratorios desconocidos (RF-08)\\
-\bottomrule
-\end{tabular}
-\end{table}
+\subfloat[Web desplegada, con detalle de Callao]{\includegraphics[height=5cm]{figs/web-callao.png}}
+\hspace{2.5cm}
+\subfloat[Android, vista del mapa en el dispositivo de pruebas]{\includegraphics[height=5cm]{figs/android-mapa.png}}
+\caption{Capturas de OLA del 11 de octubre y del 28 de septiembre de 2026, respectivamente. Las capturas ilustraron la interfaz y correspondieron a momentos distintos de la preparación de datos y avisos. Mapa base: colaboradores de OpenStreetMap.}
+\label{fig:capturas}
+\end{figure*}
 
-\subsection{Estrategia de verificación}\label{sec:verif}
-Cada requisito se verifica en la capa donde su lógica vive. La lógica de dominio es pura: recibe listas y fechas explícitas, sin acceso a la base de datos ni al reloj, lo que hace sus pruebas rápidas y deterministas. Las pruebas de integración ejercitan los endpoints contra una base PostgreSQL separada. Como las bibliotecas de mapa y gráficos no pueden dibujarse en un DOM simulado, su comportamiento real se comprueba con pruebas de extremo a extremo en Chromium, en escritorio y en un celular emulado, que incluyen análisis de accesibilidad con axe y regresión visual. El correo se verifica con entrega real a un servidor de pruebas (Mailpit), no con un simulacro.
+\subsection{Indicadores y procedimiento de análisis}\label{sec:proc}
+Para el OE1, se extrajeron los recuentos de las suites registrados al corte y la cobertura de sentencias de cada capa, y se registró el objetivo de la misma versión del plan de aseguramiento de la calidad (SQA). La cobertura y su brecha se definieron como
+\begin{equation}
+C_i = 100\,\frac{E_i}{T_i}, \qquad B_i = C_i - O_i,
+\label{eq:cobertura}
+\end{equation}
+donde $E_i$ fue el número de sentencias ejecutadas, $T_i$ el total instrumentado y $O_i$ el objetivo porcentual de la capa~$i$. La brecha $B_i$ se expresó en puntos porcentuales (pp). La medición de carga web correspondió a la mediana de tres arranques en frío en una compilación de producción, con móvil emulado, enlace 4G configurado a \SI{9}{Mbit/s} y \SI{40}{ms} de latencia, y CPU ralentizada al doble. Para Android se documentó la mediana de cinco arranques en frío en un Galaxy A56 hasta ver los estados de las diez zonas. La disponibilidad se tomó como la proporción de chequeos correctos de Uptime Kuma en el intervalo observado. Los chequeos fueron emitidos desde el equipo de desarrollo, por lo que la medición no abarcó los periodos en que el equipo estuvo inactivo. El análisis de accesibilidad registró los hallazgos graves de la herramienta axe en los estados cubiertos por las pruebas.
 
-\subsection{Búsqueda de trabajos relacionados}\label{sec:busq}
-El estado del arte se construyó con una búsqueda de trabajos publicados desde 2023 en un buscador web general, en dblp y en los sitios de las editoriales, con términos en inglés y español sobre alertas de olas de calor marinas, información meteorológica para pescadores artesanales, evaluación de aplicaciones con ISO/IEC~25010 y prácticas de aseguramiento de la calidad. Se incluyeron los trabajos con DOI o página oficial verificable que aportaran a alguna decisión de OLA, y se excluyeron los anteriores a 2023, los preprints de repositorios abiertos y las fuentes cuyo texto completo no pudo consultarse. Se admitió un informe institucional (Martin~\cite{martin2024}) porque no se halló un estudio arbitrado reciente sobre el uso de avisos por pescadores artesanales. Se eligieron siete trabajos (Sección~\ref{sec:trab}). No es una revisión sistemática: no se registró un protocolo ni se contabilizaron los resultados de cada búsqueda.
+Para el OE2, se contabilizó un registro por identificador de defecto. Se conservaron la severidad y el canal de detección consignados en cada fila de la bitácora, incluso cuando diferían del resumen narrativo anterior. Se calcularon la proporción por canal $p_j = 100\,n_j/N$ y la densidad $D = N/(L/1000)$, donde $N$ fue el número de defectos acumulados y $L$ el número de líneas físicas del alcance documentado al cierre. El denominador incluyó comentarios, líneas en blanco y los archivos auxiliares considerados por el plan de calidad. La densidad describió el corpus registrado, cuya definición incluyó fallas del producto y del propio mecanismo de verificación.
+
+Para el OE3, se revisaron las dependencias del módulo de avisos y se verificó su estructura con los registros E-03 y E-08. La variante refactorizada separó la coordinación del envío, los canales de entrega y las reglas de composición. El procedimiento del laboratorio usó el árbol sintáctico de Python para calcular líneas de código sin comentarios ni cadenas de documentación, funciones y métodos, y complejidad ciclomática. Se definió el acoplamiento eferente $C_e$ como el número de módulos internos importados y el aferente $C_a$ como el número de módulos internos que importaban la unidad. La inestabilidad estructural se expresó como $I = C_e/(C_a + C_e)$, con $I = 0$ en ausencia de dependencias contabilizadas. En el escenario E-10 se implementó el mismo canal adicional mediante un punto de integración HTTP (\emph{webhook}) sobre ambos diseños. Se compararon los archivos modificados o creados, las líneas preexistentes reescritas y la complejidad del bucle de envío. Para un indicador de recuento $X$, la reducción relativa se obtuvo como
+\begin{equation}
+R_X = 100\,\frac{X_{\mathrm{base}} - X_{\mathrm{ref}}}{X_{\mathrm{base}}}.
+\label{eq:reduccion}
+\end{equation}
+
+Se verificaron las cinco corridas por diseño de la misma suite de 34 pruebas de integración, en la imagen \texttt{ola-api}, con Python 3.13.15, pytest 9.1.1 y PostgreSQL 17.11. Se reportaron todos los valores, la mediana, los cuartiles inclusivos y el intervalo mínimo--máximo. El tamaño de muestra, la falta de un orden aleatorizado documentado y la ausencia de un margen de equivalencia preestablecido justificaron un análisis descriptivo. Los tiempos correspondieron a la suite y a su entorno de prueba, mientras que los tiempos del OE1 correspondieron a acciones de usuario en la interfaz.
+
+\subsection{Recopilación de artículos}\label{sec:recop}
+Para el marco teórico y los trabajos relacionados se realizó una recopilación de artículos publicados desde 2023, con búsquedas en un buscador web general, en dblp y en los sitios de las editoriales, y con términos en inglés y español sobre alertas de olas de calor marinas, información meteorológica para pescadores artesanales, evaluación de aplicaciones con ISO/IEC~25010 y prácticas de aseguramiento de la calidad. Se incluyeron los trabajos con DOI o página oficial verificable que aportaron a alguna decisión de OLA o a la interpretación de sus resultados, y se excluyeron los anteriores a 2023, los preprints de repositorios abiertos y las fuentes cuyo texto completo no pudo consultarse. Se admitió un informe institucional (Martin~\cite{martin2024}) porque no se halló un estudio arbitrado reciente sobre el uso de avisos por pescadores artesanales. La recopilación no constituyó una revisión sistemática de literatura: no se registró un protocolo ni se contabilizaron los resultados de cada búsqueda.
 
 \subsection{Materiales}\label{sec:mat}
-\textit{Datos.} El conjunto «Anomalía de la temperatura superficial del mar (ATSM) registrada en los laboratorios costeros del IMARPE»~\cite{imarpe_dataset}, publicado con licencia Open Data Commons Attribution. Es un archivo CSV con tres columnas (fecha de medición, laboratorio costero y anomalía en \si{\celsius}) y \num{125701} registros diarios de los 10 laboratorios, de 1970 a 2026.
+\textit{Datos.} El conjunto «Anomalía de la temperatura superficial del mar (ATSM) registrada en los laboratorios costeros del IMARPE»~\cite{imarpe_dataset}, publicado con licencia Open Data Commons Attribution, fue un archivo CSV con fecha de medición, laboratorio costero y anomalía en grados Celsius, cuyo reporte de importación contabilizó \num{125701} filas.
 
-\textit{Software.} La Tabla~\ref{tab:mat} lista las herramientas usadas y sus versiones en la línea base del Hito~1.
+\textit{Software y entorno.} Se utilizaron las tecnologías y las condiciones de medición descritas en las Secciones~\ref{sec:sist} y~\ref{sec:proc}.
 
-\textit{Entorno de medición.} El tiempo del mapa se midió con la build de producción en Chromium, emulando un Pixel~7 con red 4G (\SI{9}{Mbps} de bajada, \SI{1.5}{Mbps} de subida y \SI{40}{ms} de latencia) y la CPU ralentizada al doble; se informa la mediana de tres cargas en frío. La importación se midió con el archivo completo en una prueba de integración y se repitió sobre las imágenes de producción.
-
-\textit{Documentos.} El catálogo de requisitos (IEEE~830), la matriz de trazabilidad, el registro de decisiones y la bitácora de defectos del repositorio del proyecto son las fuentes de los indicadores de la variable~1.
-
-\begin{table}[!t]
-\centering
-\caption{Herramientas de software en la línea base del Hito 1}
-\label{tab:mat}
-\footnotesize
-\begin{tabular}{@{}L{2.9cm}L{1.35cm}L{3.55cm}@{}}
-\toprule
-\textbf{Herramienta} & \textbf{Versión} & \textbf{Uso}\\
-\midrule
-Python / FastAPI & 3.13 / 0.141 & API REST\\
-SQLAlchemy / Alembic & 2.0 / 1.19 & Persistencia y migraciones\\
-PostgreSQL & 17 & Base de datos\\
-React / TypeScript & 19.3 / 5.9 & Interfaz web\\
-Vite & 6.4 & Compilación del frontend\\
-Leaflet / Recharts & 1.9 / 2.15 & Mapa y gráficos\\
-pytest & 9.1 & Pruebas del backend\\
-Vitest & 3.2 & Pruebas del frontend\\
-Playwright / axe-core & 1.63 / 4.13 & Extremo a extremo y accesibilidad\\
-ruff / mypy & 0.16 / 2.3 & Análisis estático\\
-Docker Compose y Mailpit & --- & Contenedores y correo de prueba\\
-\bottomrule
-\end{tabular}
-\end{table}
+\textit{Documentos.} El plan de calidad, la bitácora de defectos, la matriz de trazabilidad y los registros E-03 a E-10 del Laboratorio~02, en las revisiones de la Tabla~\ref{tab:corpus}, fueron las fuentes de los indicadores.
 
 % ---------------------------------------------------------------------
-\section{Requisitos del sistema}\label{sec:req}
+\section{Resultados}\label{sec:res}
 
-La Tabla~\ref{tab:rf} resume los requisitos funcionales con su complejidad y su estado. El catálogo completo, con objetivos, actores, requisitos de información, 18 reglas de negocio, 14 casos de uso, 19 requisitos no funcionales y matrices de trazabilidad, se entrega como documento aparte.
+\subsection{Requisitos y calidad observada (OE1)}
+La especificación de cierre contenía nueve requisitos funcionales (RF) y 34 no funcionales. Los registros documentaron la implementación y verificación de los ocho RF de la web. RF-09 identificó la aplicación Android, y su avance en el corte comprendió el mapa con lectura sin conexión, la cuenta y la selección de zonas. El total de \num{1302} pruebas correspondió a la suma de nueve suites: 225 pruebas unitarias y 263 de integración del servidor, 165 del paquete compartido, 253 web, 171 de extremo a extremo, dos de rendimiento, ocho para medición de disponibilidad, 198 de Android con Jest y 17 flujos Android con Maestro. La suma expresó el volumen de verificación registrado, con posibles solapamientos de comportamiento entre capas.
 
-\begin{table}[!t]
-\centering
-\caption{Requisitos funcionales y estado al Hito 1}
-\label{tab:rf}
-\footnotesize
-\begin{tabular}{@{}lL{4.3cm}cc@{}}
-\toprule
-\textbf{ID} & \textbf{Requisito} & \textbf{Compl.} & \textbf{Estado}\\
-\midrule
-RF-01 & Detección de anomalía térmica sostenida & Alta & Verificado\\
-RF-02 & Proyección de la tendencia a 3--7 días & Alta & Verificado\\
-RF-03 & Notificación por correo y en la aplicación & Alta & Verificado\\
-RF-04 & Mapa interactivo de las 10 zonas & Media & Verificado\\
-RF-05 & Gráficos históricos por laboratorio & Media & Verificado\\
-RF-06 & Comparación de 2 a 4 laboratorios & Media & Verificado\\
-RF-07 & Registro, autenticación y suscripción & Baja & Verificado\\
-RF-08 & Importación del CSV de ATSM & Baja & Verificado\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Los requisitos no funcionales principales son: carga del mapa en \SI{3}{s} o menos con 4G (rendimiento), importación de un año de histórico en menos de dos minutos, cumplimiento de WCAG~2.2~AA con ningún estado comunicado solo por color (capacidad de interacción), fecha del último dato siempre visible (fiabilidad), contraseñas con \emph{hash} bcrypt, tráfico HTTPS y rechazo a arrancar con secretos débiles (seguridad), y despliegue íntegro en contenedores (flexibilidad).
-
-% ---------------------------------------------------------------------
-\section{Arquitectura y diseño}\label{sec:diseno}
-
-\subsection{Arquitectura}
-OLA sigue una arquitectura cliente-servidor en capas (Fig.~\ref{fig:arq}). El frontend es una aplicación de una sola página en React, TypeScript y Vite, con Leaflet para el mapa y Recharts para los gráficos. El backend es una API REST en Python 3.13 con FastAPI, organizada en enrutadores, servicios, repositorios y un paquete de dominio puro. La persistencia usa PostgreSQL~17 con migraciones de Alembic. Todo se ejecuta en contenedores Docker y se despliega en un VPS Linux administrado con Dokploy, con Traefik como proxy HTTPS.
+Los objetivos de cobertura se superaron en las cuatro capas: servidor, \num{95.0} frente a \SI{90.0}{\percent}; código compartido, \num{97.7} frente a \SI{90.0}{\percent}; web, \num{90.4} frente a \SI{80.0}{\percent}; y Android, \num{95.9} frente a \SI{80.0}{\percent}. La Fig.~\ref{fig:cobertura} mostró las brechas de \num{5.0}, \num{7.7}, \num{10.4} y \SI{15.9}{pp}. Los porcentajes provinieron de herramientas distintas y de bases de código diferentes, por lo que su comparación útil fue con la meta de la capa correspondiente.
 
 \begin{figure}[!t]
 \centering
-\begin{tikzpicture}[
-  font=\scriptsize,
-  caja/.style={draw=abisal, fill=espuma, rounded corners=2pt, minimum width=2.25cm, minimum height=0.62cm, align=center},
-  ext/.style={draw=abisal, dashed, fill=white, rounded corners=2pt, minimum width=1.7cm, minimum height=0.62cm, align=center},
-  flecha/.style={-{Latex[length=1.6mm]}, draw=marea, thick}]
-\node[caja] (web) {Navegador\\React + Leaflet + Recharts};
-\node[caja, below=0.45cm of web] (router) {Enrutadores FastAPI\\(API REST, JWT)};
-\node[caja, below=0.3cm of router] (serv) {Servicios};
-\node[caja, below left=0.3cm and -0.9cm of serv] (dom) {Dominio puro\\rachas, proyección};
-\node[caja, below right=0.3cm and -0.9cm of serv] (repo) {Repositorios\\SQLAlchemy};
-\node[caja, below=0.35cm of repo] (db) {PostgreSQL 17};
-\node[ext, right=0.5cm of router] (smtp) {Servidor\\SMTP};
-\node[ext, left=0.5cm of router] (csv) {CSV\\IMARPE};
-\node[ext, right=0.5cm of web] (osm) {Mosaicos\\OpenStreetMap};
-\begin{scope}[on background layer]
-\node[draw=marea, dotted, thick, rounded corners, fit=(router)(serv)(dom)(repo), inner sep=4pt, label={[font=\scriptsize\itshape, text=marea]left:API}] {};
-\end{scope}
-\draw[flecha] (web) -- node[right, font=\tiny]{HTTPS / JSON} (router);
-\draw[flecha] (router) -- (serv);
-\draw[flecha] (serv) -- (dom);
-\draw[flecha] (serv) -- (repo);
-\draw[flecha] (repo) -- (db);
-\draw[flecha] (serv.east) -| (smtp.south);
-\draw[flecha, dashed] (csv) -- node[above, font=\tiny]{carga} (router);
-\draw[flecha, dashed] (osm) -- (web);
-\end{tikzpicture}
-\caption{Arquitectura de OLA. El paquete de dominio no depende de la base de datos ni del reloj.}
-\label{fig:arq}
+\includegraphics[width=\columnwidth]{figs/cobertura.pdf}
+\caption{Cobertura por capa frente al objetivo del plan de calidad. El segmento señaló la diferencia en puntos porcentuales (pp). El eje horizontal mostró el intervalo relevante para comparar los objetivos.}
+\label{fig:cobertura}
 \end{figure}
-
-\subsection{Clasificación y fecha de referencia}
-Sea $a$ la anomalía de una medición y $u$ el umbral (\SI{0.5}{\celsius} por defecto). La clasificación es
-\begin{equation}
-c(a)=\begin{cases}
-\text{cálido} & \text{si } a>u,\\
-\text{frío} & \text{si } a<-u,\\
-\text{neutro} & \text{en otro caso,}
-\end{cases}
-\label{eq:clas}
-\end{equation}
-con límite exclusivo: una anomalía de exactamente $\pm u$ es neutra. Todos los cálculos usan como fecha de referencia $d_{\mathrm{ref}}$ la de la medición más reciente del sistema, no el reloj del servidor. IMARPE publica con retraso; con el reloj real, las diez zonas habrían aparecido «sin datos recientes» y el mapa entero en gris. Como efecto secundario, las pruebas son deterministas sin congelar el reloj.
-
-El color de cada zona $z$ en el mapa sale del promedio de sus mediciones en una ventana de $w$ días (5 por defecto):
-\begin{equation}
-\bar{a}_z=\frac{1}{|M_z|}\sum_{m\in M_z} a_m,
-\end{equation}
-donde $M_z$ son las mediciones de $z$ con $d_{\mathrm{ref}}-w<d_m\le d_{\mathrm{ref}}$.
-El promedio evita que un solo día atípico haga parpadear el estado. Una zona sin mediciones en los últimos 7 días no se clasifica.
-
-\subsection{Detección de rachas}
-El Algoritmo~\ref{alg:racha} recorre la serie de cada zona. Una racha crece mientras las mediciones conserven la misma clase no neutra y el número de días faltantes entre dos mediciones consecutivas no supere la tolerancia $g$. Un episodio se registra cuando la racha alcanza $k$ registros. La inserción de episodios usa una resolución de conflictos sobre (laboratorio, estado, fecha de inicio), de modo que reevaluar no duplica episodios ni cambia sus identificadores, condición de la que depende que los avisos no se reenvíen.
-
-\begin{algorithm}[!t]
-\caption{Detección de episodios sostenidos}
-\label{alg:racha}
-\small
-\begin{algorithmic}[1]
-\Require serie ordenada $(d_i,a_i)$, umbral $u$, racha mínima $k$, tolerancia $g$
-\Ensure lista de episodios
-\State $R\gets[\,]$; $E\gets[\,]$
-\For{cada $(d_i,a_i)$}
-  \State $s\gets c(a_i)$ \Comment{Ec.~\eqref{eq:clas}}
-  \If{$s=$ neutro}
-     \State \Call{Cerrar}{$R,E$}; $R\gets[\,]$
-  \ElsIf{$R\neq[\,]$ \textbf{y} ($s\neq$ clase$(R)$ \textbf{o} $d_i-d_{\text{últ}}-1>g$)}
-     \State \Call{Cerrar}{$R,E$}; $R\gets[(d_i,a_i)]$
-  \Else
-     \State agregar $(d_i,a_i)$ a $R$
-  \EndIf
-\EndFor
-\State \Call{Cerrar}{$R,E$}
-\Statex \textbf{procedimiento} \Call{Cerrar}{$R,E$}: si $|R|\ge k$, agregar a $E$ el episodio (inicio, fin, clase, $|R|$, pico)
-\end{algorithmic}
-\end{algorithm}
-
-\subsection{Proyección a corto plazo}\label{sec:proy}
-Hyndman et al. describen la regresión lineal sobre el tiempo y los promedios ponderados que dan más peso a lo reciente como métodos de pronóstico sencillos e interpretables~\cite{hyndman2026}. Por eso OLA calcula uno de cada tipo sobre las últimas $N=30$ mediciones de la zona, en lugar de usar un modelo climático. La regresión lineal por mínimos cuadrados ajusta $\hat{a}(t)=\beta_0+\beta_1 t$ usando la fecha real $t$, de modo que los huecos pesen en la pendiente, y extrapola $h$ días (3 a 7, con 5 por defecto). La media móvil ponderada proyecta el nivel reciente:
-\begin{equation}
-\hat{a}_{\mathrm{MMP}}=\frac{\sum_{i=1}^{N} i\,a_i}{\sum_{i=1}^{N} i},
-\end{equation}
-donde $i=N$ es la medición más reciente (peso 30) e $i=1$ la más antigua (peso 1). La regresión sigue la \emph{dirección} de la serie y la media, su \emph{nivel}; cuando discrepan, esa diferencia se muestra al usuario como medida de incertidumbre, en la línea de lo que recomiendan Hobday et al.~\cite{hobday2024}. La confianza es alta si la cobertura de la ventana es de al menos 70\,\%, media si es de al menos 40\,\% y baja en otro caso o si el último dato supera la vigencia. El tramo estimado se marca con tres señales redundantes: trazo punteado, fondo sombreado y aviso en texto.
-
-\subsection{Notificaciones}
-La evaluación de alertas solo \emph{registra} los avisos pendientes (inicio y fin de cada episodio, uno por usuario y momento). El envío por SMTP es un paso separado, de forma que un servidor de correo lento o caído no bloquea la evaluación. Los envíos fallidos quedan marcados con su motivo y se reintentan en el siguiente intento.
-
-% ---------------------------------------------------------------------
-\section{Avance del producto}\label{sec:avance}
-
-Al cierre de este avance, los ocho requisitos funcionales están implementados, integrados y desplegados. La Fig.~\ref{fig:inicio} muestra la pantalla principal: el resumen indica la fecha del último dato de IMARPE y su antigüedad, las zonas en alerta y el número de zonas por estado; el mapa representa cada zona con color, símbolo y nombre, y resalta con un anillo las que tienen una alerta vigente. La Fig.~\ref{fig:proy} muestra la proyección con las dos estimaciones, su diferencia y el indicador de confianza.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figs/inicio-top.png}
-\caption{Pantalla de inicio en escritorio con datos de prueba: resumen del estado, mapa de las 10 zonas y accesos a las zonas en alerta (RF-04).}
-\label{fig:inicio}
-\end{figure}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{figs/proyeccion-chromium-linux.png}
-\caption{Proyección de tendencia (RF-02): estimación por regresión y por media ponderada, confianza y tramo estimado sombreado.}
-\label{fig:proy}
-\end{figure}
-
-La interfaz se rediseñó con un enfoque móvil primero: barra de navegación inferior en el celular, detalle de la zona en una hoja inferior modal, textos en lenguaje de la costa («sobre lo normal» en lugar de «anomalía positiva») y carga diferida de cada pantalla, que redujo la portada de 272 a \SI{170}{kB} comprimidos. El sistema completo se despliega con un único archivo de Docker Compose; las migraciones se ejecutan al arrancar bajo un bloqueo de PostgreSQL para que varias réplicas no migren en paralelo.
-
-Con el dataset real, la evaluación detecta \num{4164} episodios desde 1970 en unos \SI{3}{s}, de los cuales 8 seguían vigentes a la fecha del último dato.
-
-% ---------------------------------------------------------------------
-\section{Evaluación de la calidad}\label{sec:eval}
-
-\subsection{Pruebas y cobertura}
-La Tabla~\ref{tab:pruebas} resume las suites. Las 943 pruebas se ejecutan en contenedores; el backend alcanza una cobertura del 95\,\% de las sentencias y pasa las herramientas ruff y mypy en modo estricto sin observaciones. El único módulo sin cobertura automática es el de arranque de producción, que se verificó levantando el \emph{stack} desde una base vacía.
 
 \begin{table}[!t]
 \centering
-\caption{Suites de pruebas automatizadas}
-\label{tab:pruebas}
+\caption{Medidas con umbrales documentados al corte del producto}
+\label{tab:medidas}
 \footnotesize
-\begin{tabular}{@{}L{2.55cm}rL{3.75cm}@{}}
+\begin{tabular}{@{}L{4.1cm}rr@{}}
 \toprule
-\textbf{Suite} & \textbf{Pruebas} & \textbf{Alcance}\\
+\textbf{Indicador} & \textbf{Observado} & \textbf{Criterio}\\
 \midrule
-Backend, unitarias & 212 & Dominio puro, sin base de datos\\
-Backend, integración & 230 & Endpoints, persistencia, permisos\\
-Frontend (Vitest) & 332 & Componentes y páginas, con axe\\
-Extremo a extremo & 167 & Playwright en escritorio y celular, axe, regresión visual\\
-Rendimiento & 2 & Playwright, build de producción con 4G\\
-\midrule
-\textbf{Total} & \textbf{943} & \\
+Carga del mapa web en 4G ($n=3$) & \SI{0.88}{s} & $\le$ \SI{3}{s}\\
+Arranque Android en frío ($n=5$) & \SI{0.81}{s} & $\le$ \SI{5}{s}\\
+Disponibilidad en ventana observada & \SI{98.80}{\percent} & $\ge$ \SI{95}{\percent}\\
+Hallazgos graves en axe & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Rendimiento y accesibilidad}
-La Tabla~\ref{tab:rnf} compara las métricas medidas, en las condiciones descritas en la Sección~\ref{sec:mat}, con los límites de la especificación. El análisis de accesibilidad con axe es bloqueante en todas las pantallas; la única excepción documentada es el tamaño de los marcadores del mapa (WCAG~2.5.8), cubierta por la misma selección disponible en tarjetas y tabla. La paleta de las series comparadas mantiene, con cuatro series simultáneas, una diferencia de color $\Delta E\ge 9.0$ en deuteranopía y un contraste de al menos 3:1 contra el fondo.
+La Tabla~\ref{tab:medidas} recogió las mediciones con umbrales comparables. La carga web consumió el \SI{29.3}{\percent} de su presupuesto temporal y el arranque Android el \SI{16.2}{\percent}. El informe de disponibilidad registró \SI{98.80}{\percent} durante \num{1420} chequeos del 22 al 28 de septiembre, según Uptime Kuma. La importación registró \SI{11.8}{s} para el archivo completo, cuyo reporte contabilizó \num{125701} filas. Como el requisito de importación se expresó por volumen anual, se conservó el tamaño del lote y se evitó presentar un factor de aceleración entre cargas distintas. La prueba de carga de 50 usuarios concurrentes quedó fuera del conjunto de resultados verificables estudiado.
+
+\subsection{Defectos registrados (OE2)}
+La bitácora contuvo 33 defectos corregidos: uno crítico, 12 altos, 16 medios y cuatro bajos. La detección se distribuyó entre pruebas de extremo a extremo (11), revisiones (8), pruebas unitarias (5), construcción o despliegue (5) y pruebas de integración (4), como mostró la Fig.~\ref{fig:defectos}. Las pruebas de extremo a extremo y la revisión sumaron 19 de 33 casos (\SI{57.6}{\percent}). La asignación observada reflejó qué controles se aplicaron y qué se registró; la bitácora careció de denominadores de esfuerzo por canal comparables para estimar tasas de detección.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/defectos.pdf}
+\caption{Defectos registrados por canal de detección y severidad, según las 33 filas de la bitácora.}
+\label{fig:defectos}
+\end{figure}
+
+El único defecto crítico, D-01, se detectó con una prueba unitaria que reveló la lectura incorrecta de un decimal escrito con coma. En D-08, el control de tipos de la web podía finalizar correctamente sin inspeccionar los archivos previstos. El primero afectó al dato mostrado y el segundo a la capacidad de verificar el producto. El recuento resultó en \num{2.32} defectos registrados por millar de líneas (33 sobre \num{14232} líneas del alcance documentado). El tiempo estimado de diagnóstico y corrección fue de \num{39.5} horas, según la suma de las filas. El registro atribuyó cero casos a usuarios como canal de detección, observación que dependió de la cobertura de la bitácora y de los mecanismos de reporte.
+
+\subsection{Mantenibilidad del subsistema de avisos (OE3)}
+El servicio coordinador pasó de 141 a 73 líneas, y su suma de complejidad ciclomática, de 20 a 12. Al mismo tiempo, sus dependencias salientes pasaron de cinco a ocho y su inestabilidad estructural aumentó de \num{0.71} a \num{0.80}, con dos dependientes internos en ambos diseños. La complejidad acumulada pasó de 106 a 138 en los conjuntos inspeccionados, cuyo perímetro aumentó de 13 a 16 módulos. Estos resultados describieron una redistribución de responsabilidades: la menor complejidad del coordinador y el cambio del perímetro no establecieron una disminución de la complejidad global.
+
+En el escenario de extensión E-10 se pasó de siete a cinco archivos intervenidos (reducción relativa del \SI{28.6}{\percent}) y de seis a cuatro módulos preexistentes modificados. Las líneas preexistentes reescritas o eliminadas disminuyeron de 13 a cuatro (\SI{69.2}{\percent}). El cliente de la pasarela aportó las mismas 49 líneas nuevas en ambos diseños. En la variante refactorizada, el bucle de despacho conservó su complejidad ciclomática de cuatro, mientras que en el diseño base aumentó de cuatro a seis. La Tabla~\ref{tab:impacto} detalló los recuentos y la Fig.~\ref{fig:subestudio} los relacionó con las corridas de integración.
 
 \begin{table}[!t]
 \centering
-\caption{Requisitos no funcionales medidos}
-\label{tab:rnf}
+\caption{Impacto de incorporar un canal de avisos (E-10)}
+\label{tab:impacto}
 \footnotesize
-\begin{tabular}{@{}L{3.2cm}cc@{}}
+\begin{tabular}{@{}L{4.6cm}rr@{}}
 \toprule
-\textbf{Métrica} & \textbf{Límite} & \textbf{Medido}\\
+\textbf{Indicador} & \textbf{Base} & \textbf{Refact.}\\
 \midrule
-Mapa con 10 zonas (4G) & $\le$ \SI{3}{s} & \SI{1.07}{s}\\
-Importación del dataset & $\le$ \SI{120}{s}/año & \SI{11.8}{s} (56 años)\\
-Puntos por serie (56 años) & --- & $<$ \num{1000}\\
-Portada comprimida & --- & \SI{170}{kB}\\
-Violaciones serias de axe & 0 & 0\\
-Cobertura del backend & --- & 95\,\%\\
+Archivos modificados o creados & 7 & 5\\
+Módulos preexistentes modificados & 6 & 4\\
+Líneas añadidas & 88 & 87\\
+Líneas preexistentes reescritas o eliminadas & 13 & 4\\
+Complejidad del bucle de envío tras el cambio & 6 & 4\\
+Pruebas existentes que dejaron de pasar & 11/442 & 12/472\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Defectos detectados por el proceso}
-La bitácora del proyecto registra 21 defectos de la aplicación web hasta el Hito~1: 1 crítico, 9 altos, 8 medios y 3 bajos. Seis los detectaron las pruebas de extremo a extremo, seis la revisión de capturas, configuración o código, cuatro la construcción o el despliegue, tres las pruebas de integración y dos las unitarias; ninguno lo detectó un usuario en producción. Los más significativos fueron: un decimal escrito con coma que se cargaba en silencio con un valor erróneo; una fecha repetida que abortaba toda la importación; peticiones tardías que sobrescribían el resultado vigente al cambiar de zona; sesiones rechazadas de forma intermitente porque el reloj de la máquina virtual retrocedía, resuelto con una tolerancia de \SI{30}{s}; y dos procesos que chocaban al crear la cuenta de administrador. Dos defectos del propio proceso de pruebas resultaron los más instructivos: la verificación de tipos del frontend apuntaba a un archivo de configuración que no incluía archivos y pasaba sin revisar nada, y una tolerancia visual relativa del 0.5\,\% dejaba pasar cambios reales de texto.
+Antes de añadir el canal experimental, las suites completas del laboratorio pasaron en ambas variantes (442 y 472 pruebas); la segunda incorporó 30 pruebas unitarias. La cobertura exacta fue de \SI{95.11}{\percent} (\num{1809}/\num{1902} sentencias) en la base y de \SI{95.39}{\percent} (\num{1943}/\num{2037}) con el refactor. El incremento de \SI{0.27}{pp} combinó cambios en el numerador y en el universo de sentencias. Con el canal experimental, 11 pruebas de la base y 12 de la variante refactorizada dejaron de pasar, porque sus expectativas fijaban recuentos de avisos, resúmenes de envío o canales requeridos. El cambio en la interfaz de resultados exigió revisar los oráculos, y el recuento no permitió declarar compatibilidad funcional del canal añadido.
+
+La duración mediana de la suite de 34 pruebas fue de \SI{12.83}{s} en la base y de \SI{12.70}{s} con el refactor. Los cuartiles primero y tercero fueron \num{12.56} y \SI{12.90}{s} en la base, y \num{12.69} y \SI{12.77}{s} en la variante refactorizada. Las corridas abarcaron de \num{12.53} a \SI{12.90}{s} y de \num{12.51} a \SI{12.87}{s}, respectivamente. La diferencia de \SI{0.13}{s} fue descriptiva y ambas series se solaparon. Las 30 pruebas unitarias nuevas se ejecutaron en \SI{0.04}{s} en cada corrida registrada, a la precisión del informe. Ese resultado mostró que la lógica aislada se podía verificar con una suite breve, mientras las pruebas de integración conservaron la verificación de persistencia y coordinación.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/subestudio-avisos.pdf}
+\caption{Subestudio de avisos. (a) Recuentos de impacto del canal adicional; los rombos correspondieron al diseño base y los círculos al refactorizado. (b) Duración de las cinco corridas por diseño de la misma suite de integración, previa a incorporar el canal adicional; el segmento indicó el rango intercuartílico y la marca vertical señaló la mediana. Los puntos se separaron ligeramente en sentido vertical para mostrar valores coincidentes.}
+\label{fig:subestudio}
+\end{figure*}
+
+\subsection{Evolución posterior del repositorio}
+La variante de laboratorio se evaluó antes de que el cambio de arquitectura se incorporara a la rama principal mediante \texttt{f76a7fd}. La instantánea local del 1 de noviembre contenía automatización para pruebas de extremo a extremo, de carga y de mutación, entre otros controles. Los archivos de configuración permitieron constatar que se definieron esos controles, pero dentro del corpus analizado faltaron informes de ejecución comparables vinculados a esa instantánea para estimar percentiles bajo carga o una puntuación de mutación. El escenario con el canal adicional fue una intervención del laboratorio.
 
 % ---------------------------------------------------------------------
 \section{Discusión}\label{sec:disc}
 
-\textit{OE1, adecuación funcional y fiabilidad.} Los ocho requisitos funcionales y el requisito de fiabilidad del dato quedaron verificados por pruebas automatizadas, como recomiendan Moumane et al.~\cite{moumane2024} al pedir que los requisitos de calidad se apliquen durante el desarrollo y no solo al final. Khatami y Zaidman~\cite{khatami2024} observaron que los proyectos por lo general no combinan todas sus prácticas de calidad con intensidad; en OLA se combinaron y la verificación de los requisitos comprometidos fue completa, aunque un solo caso no basta para afirmar que la combinación lo cause. El catálogo, además, se formalizó después de buena parte del código, a partir de las pruebas y del registro de decisiones. Esa ingeniería inversa corre el riesgo de documentar lo construido en lugar de lo necesario; se mitigó contrastando cada requisito con la problemática original y vinculando cada criterio de aceptación a pruebas que fallan si el comportamiento cambia. Quedan límites: las pruebas se ejecutan en local, sin integración continua; la vigencia del dato depende de una importación manual; y los modelos de proyección son deliberadamente simples, por lo que la proyección no constituye un pronóstico.
+\textit{OE1, requisitos y umbrales de calidad.} Los registros permitieron afirmar que el producto alcanzó los umbrales observados en las condiciones documentadas, lo que concordó con la recomendación de Moumane et al.~\cite{moumane2024} de verificar los requisitos de calidad durante el desarrollo. La carga del mapa y el arranque de Android se midieron con distintos puntos de inicio e instrumentos, por lo que la comparación se realizó frente al requisito de cada plataforma. Como Pool~\cite{pool2023} mostró que cada herramienta automática omitía problemas que otras detectaban, el recuento de hallazgos graves de axe se interpretó como una señal de regresión en las pantallas evaluadas: la evaluación integral de WCAG~2.2 exigía comprobar criterios adicionales, y la calidad en uso requería observación con usuarios de la población destinataria. En cuanto a la validez de constructo, la cobertura de sentencias indicó código alcanzado por pruebas, con independencia de la capacidad de sus oráculos para detectar fallas, y los chequeos de disponibilidad observaron un único punto de verificación y dependieron de cuándo estuvo activo el equipo que los ejecutó. Además, el estudio cubrió una aplicación, ventanas de medición concretas y un dispositivo Android físico, y no evaluó el impacto de OLA sobre la toma de decisiones pesqueras ni la validez científica de sus estimaciones de temperatura.
 
-\textit{OE2, eficiencia de desempeño.} El mapa cargó en poco más de un tercio del límite, y la importación de los 56~años tomó menos de una décima del tiempo admitido para uno solo. Medir con un celular emulado y red 4G responde a lo que describen la ENEPA~IV y Martin~\cite{enepa2025,martin2024}: el pescador se informa sobre todo desde el celular. La emulación, sin embargo, no reproduce una red móvil inestable ni un equipo de gama baja, y la capacidad de 50 usuarios concurrentes, comprometida en la especificación, sigue sin una prueba de carga que la verifique.
+\textit{OE2, defectos registrados.} La concentración de hallazgos en las pruebas de extremo a extremo y en la revisión señaló el aporte conjunto de la ejecución del sistema completo y de la inspección, mientras que las pruebas unitarias aportaron una señal distinta al detectar el defecto crítico de importación. Este patrón concordó con Khatami y Zaidman~\cite{khatami2024}, que hallaron una correlación débil entre las prácticas de aseguramiento de la calidad: en OLA ningún canal concentró todos los hallazgos y cada uno aportó defectos propios. El caso D-08 ilustró por qué la evidencia de verificación debía incluir el alcance realmente ejecutado. La medida de densidad se conservó con su definición histórica; compararla con densidades de otros proyectos habría exigido armonizar el conteo de líneas y los criterios de inclusión de defectos. En cuanto a la validez interna, los registros procedieron del equipo autor, y parte de la bitácora y de las horas se reconstruyó a partir del historial, con riesgo de omisiones y de estimación retrospectiva.
 
-\textit{OE3, capacidad de interacción.} Ninguna pantalla presenta violaciones serias según axe, y los estados se comunican con color, símbolo y texto. Pool~\cite{pool2023} mostró que cada herramienta automática omite problemas que otras detectan, de modo que este resultado acredita la ausencia de violaciones detectables por axe, no que la interfaz sea comprensible para un pescador. La única excepción documentada, el tamaño de los marcadores del mapa (WCAG~2.5.8), se acoge a la excepción de control equivalente, porque la misma selección está disponible en tarjetas y tabla. Faltan pruebas con usuarios reales, y cuatro pantallas conservan el estilo anterior al rediseño móvil primero.
-
-\textit{OE4, defectos y requisitos.} El análisis del dataset modificó cinco de los ocho requisitos, y la mayoría de esos cambios hace al sistema más honesto: marcar las zonas sin datos recientes o cortar la línea del gráfico en los huecos evita que aparente una certeza que no tiene. Con el criterio de Frattini et al.~\cite{frattini2023}, que juzga un requisito por su efecto en las actividades que lo usan, esos cambios fueron útiles porque cada uno se tradujo en criterios de aceptación y pruebas que antes no existían. Las pruebas detectaron 21 defectos antes de que llegaran a los usuarios, pero dos de ellos estaban en el propio proceso de pruebas y las hacían pasar sin comprobar nada: una prueba verde solo vale si verifica lo que se cree. Como los primeros 19 defectos se reconstruyeron a partir del registro de decisiones, antes de que existiera la bitácora, la cifra debe leerse como un mínimo.
+\textit{OE3, mantenibilidad del subsistema de avisos.} El beneficio más defendible fue la contención del cambio en el escenario de extensión: separar los canales preservó el bucle de despacho y redujo las modificaciones a archivos existentes. El número de líneas añadidas permaneció prácticamente estable porque el cliente del canal fue equivalente. Aumentaron las dependencias del coordinador y el número de módulos en el perímetro analizado, lo que expresó un costo estructural de la descomposición. La comparación de la misma suite respondió al énfasis de Greca et al.~\cite{greca2023} en reportar tareas y medidas reproducibles de regresión, aunque el solapamiento empírico y el tamaño muestral mantuvieron abierta la magnitud del efecto temporal. En cuanto a la validez, el conteo de módulos y líneas aproximó el alcance de un cambio, pero dejó fuera el esfuerzo, el tiempo de mantenimiento y el riesgo para futuras extensiones; las corridas se realizaron en el entorno consignado, sin una secuencia aleatoria documentada; el corte global y el ensayo de avisos correspondieron a conjuntos distintos y se analizaron por separado; y el estudio cubrió un solo escenario de extensión, por lo que inferir un efecto general habría requerido repetirlo con otros canales, cargas y entornos.
 
 % ---------------------------------------------------------------------
 \section{Conclusiones}\label{sec:concl}
 
-\textbf{Conclusión general.} El desarrollo de OLA bajo un proceso de aseguramiento de la calidad permitió cumplir, al Hito~1, todos los atributos de calidad que se midieron según ISO/IEC~25010: la aplicación transforma un dataset público de difícil lectura en el estado térmico de cada zona, su historia, una estimación de los próximos días y avisos cuando una anomalía se sostiene. La relación entre ambas variables se apoya en evidencia trazable, pero es descriptiva: sin grupo de comparación no puede atribuirse al proceso. La capacidad concurrente y la comprensión por usuarios reales aún no se han medido.
+\textbf{Conclusión general.} El aseguramiento de la calidad aplicado en el desarrollo de OLA se relacionó con el cumplimiento de todos los umbrales de calidad observados según ISO/IEC~25010 y con una menor propagación del cambio en el escenario estudiado. La relación fue descriptiva: sin un grupo de comparación, la evidencia no permitió atribuirla al proceso, y fue más informativa sobre la propagación del cambio que sobre el desempeño temporal.
 
 \textbf{Conclusiones específicas.}
 \begin{enumerate}
-\item[C1.] (OE1) Los ocho requisitos funcionales (100\,\%) y el requisito de fiabilidad del dato están implementados y verificados por 943 pruebas automatizadas distribuidas en cinco suites, con una cobertura del 95\,\% de las sentencias del backend; la fecha del último dato es siempre visible y las zonas sin datos recientes no se clasifican.
-\item[C2.] (OE2) La eficiencia de desempeño supera los límites con holgura: el mapa se muestra en \SI{1.07}{s} con 4G frente a \SI{3}{s}, y los 56~años del dataset se importan en \SI{11.8}{s}, cuando el límite era de \SI{120}{s} por cada año.
-\item[C3.] (OE3) Ninguna pantalla presenta violaciones serias de WCAG~2.2~AA, los estados se comunican con color, símbolo y texto, y las series comparadas siguen siendo distinguibles con deuteranopía.
-\item[C4.] (OE4) El análisis del dataset real modificó cinco de los ocho requisitos en tres versiones del catálogo, y las pruebas detectaron al menos 21 defectos antes de que llegaran a los usuarios (1 crítico, 9 altos, 8 medios y 3 bajos), dos de ellos en el propio proceso de pruebas.
+\item[C1.] (OE1) OLA superó los objetivos de cobertura de sus cuatro capas, entre \num{5.0} y \SI{15.9}{pp} por encima de la meta, y cumplió los umbrales de desempeño registrados en los entornos evaluados: \SI{0.88}{s} de carga del mapa web frente a \SI{3}{s}, \SI{0.81}{s} de arranque en Android frente a \SI{5}{s}, \SI{98.80}{\percent} de disponibilidad frente a \SI{95}{\percent} y ningún hallazgo grave de axe, con los ocho RF de la web implementados y verificados.
+\item[C2.] (OE2) La bitácora registró 33 defectos corregidos (uno crítico, 12 altos, 16 medios y cuatro bajos); las pruebas de extremo a extremo y la revisión detectaron 19 de ellos (\SI{57.6}{\percent}), y una prueba unitaria detectó el único defecto crítico.
+\item[C3.] (OE3) En el subsistema de avisos, el diseño refactorizado redujo de siete a cinco los archivos intervenidos y de 13 a cuatro las líneas preexistentes reescritas o eliminadas al incorporar un canal, a cambio de más dependencias del coordinador, y la duración de la suite de integración no mostró una diferencia concluyente (\num{12.83} frente a \SI{12.70}{s}).
 \end{enumerate}
 
 % ---------------------------------------------------------------------
 \section{Recomendaciones}\label{sec:recom}
 
-Cada recomendación corresponde a una conclusión.
+Cada recomendación correspondió a una conclusión.
 
 \begin{enumerate}
-\item[RG.] (Conclusión general) Validar OLA en un piloto con usuarios reales en una caleta, con pescadores artesanales y con las autoridades y gremios que difunden los avisos, para comprobar que los atributos medidos con herramientas se traducen en un producto útil para su público.
-\item[R1.] (C1) Incorporar integración continua que ejecute en cada cambio las mismas puertas de calidad usadas en local (pruebas, cobertura mínima, ruff, mypy y axe), para que la evidencia no dependa de ejecuciones manuales.
-\item[R2.] (C2) Ejecutar una prueba de carga que verifique la capacidad de 50 usuarios concurrentes, único requisito de eficiencia comprometido que aún no tiene evidencia.
-\item[R3.] (C3) Medir la capacidad de interacción también con personas, mediante pruebas de comprensión de la interfaz con pescadores artesanales que complementen el análisis automático con axe.
-\item[R4.] (C4) En proyectos similares, analizar los datos reales antes de cerrar los requisitos y comprobar periódicamente que cada herramienta de calidad revisa lo que se cree que revisa.
+\item[RG.] (Conclusión general) Evaluar OLA con usuarios de la población destinataria, es decir, pescadores artesanales y autoridades y gremios costeros, para medir la calidad en uso que los registros analizados no cubrieron.
+\item[R1.] (C1) Ejecutar la prueba de carga de 50 usuarios concurrentes y conservar informes fechados y vinculados a versiones de carga y disponibilidad, para que el rendimiento bajo concurrencia y la estabilidad operativa contaran con evidencia comparable.
+\item[R2.] (C2) Registrar en la bitácora el esfuerzo dedicado a cada canal de detección, para estimar tasas de detección comparables y no solo recuentos.
+\item[R3.] (C3) Repetir el escenario de extensión con otros canales y cargas, y medir la puntuación de mutación de las suites, para comprobar si la menor propagación del cambio se mantenía y si los oráculos detectaban fallas.
 \end{enumerate}
 
 % ---------------------------------------------------------------------
-\section*{Agradecimientos}
-Al Instituto del Mar del Perú y al Ministerio de la Producción, por publicar el dataset de ATSM como dato abierto, y a los colaboradores de OpenStreetMap, por el mapa base.
+\section*{Disponibilidad de datos y materiales}
+El archivo térmico procedió del catálogo abierto del IMARPE~\cite{imarpe_dataset}. El historial del repositorio conservó el plan de calidad, la bitácora de defectos, la matriz de trazabilidad y los registros E-03 a E-10 del Laboratorio~02 en la revisión \texttt{3f871a7}. Los gráficos se distribuyeron como documentos vectoriales. Se utilizaron archivos técnicos y registros agregados, sin incorporar perfiles ni respuestas individuales de usuarios.
 
 \bibliographystyle{IEEEtran-es}
 \bibliography{referencias}

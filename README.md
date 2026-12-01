@@ -17,7 +17,7 @@ Facilitar el acceso a información térmica costera mediante:
 - detección de tendencias térmicas sostenidas;
 - visualización en un mapa interactivo;
 - consulta de históricos y comparación entre laboratorios;
-- alertas para usuarios suscritos a una o más zonas.
+- alertas para usuarios suscritos a una o más zonas. 
 
 OLA es una herramienta complementaria. No reemplaza los boletines técnicos de IMARPE ni pretende predecir con certeza eventos El Niño o La Niña.
 
